@@ -123,6 +123,18 @@ namespace StarterAssets
             }
         }
 
+        [SerializeField]
+        Vector3 attackOriginOffset;
+        [SerializeField]
+        float attackRange;
+        [SerializeField]
+        float attackDuration;
+        [SerializeField]
+        float attackTime;
+        bool attackDone;
+        [SerializeField]
+        float attackTimer;
+        public bool isAttacking;
 
         private void Awake()
         {
@@ -160,6 +172,8 @@ namespace StarterAssets
             JumpAndGravity();
             GroundedCheck();
             Move();
+            AttackQuery();
+            AttackUpdate();
         }
 
         private void LateUpdate()
@@ -265,7 +279,6 @@ namespace StarterAssets
                 transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
             }
 
-
             Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
 
             // move the player
@@ -279,6 +292,46 @@ namespace StarterAssets
                 _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
             }
         }
+
+        private void AttackQuery()
+        {
+            if (!isAttacking && _input.attack)
+            {
+                attackTimer = 0f;
+                attackDone = false;
+                isAttacking = true;
+                _input.jump = false;
+                _animator.SetTrigger("attack");
+            }
+        }
+
+        private void AttackUpdate()
+        {
+            if (!isAttacking)
+            {
+                return;
+            }
+            if(attackTimer < attackDuration)
+            {
+                attackTimer += Time.deltaTime;
+                if(!attackDone && attackTimer > attackTime)
+                {
+                    attackDone = true;
+                    print("ATTACK!");
+                    AttackHitDetection();
+                    //Do hit detection
+                }
+                if(attackTimer >= attackDuration)
+                {
+                    isAttacking = false;
+                }
+            }
+        }
+        private void AttackHitDetection()
+        {
+
+        }
+
 
         private void JumpAndGravity()
         {
