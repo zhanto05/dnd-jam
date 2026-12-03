@@ -302,73 +302,7 @@ namespace StarterAssets
             }
         }
 
-        private void AttackQuery()
-        {
-            if (!isAttacking && _input.attack)
-            {
-                attackTimer = 0f;
-                attackDone = false;
-                isAttacking = true;
-                _input.jump = false;
-                _animator.SetTrigger("attack");
-            }
-        }
-
-        private void AttackUpdate()
-        {
-            AimTest();
-            if (!isAttacking)
-            {
-                return;
-            }
-            if(attackTimer < attackDuration)
-            {
-                attackTimer += Time.deltaTime;
-                if(!attackDone && attackTimer > attackTime)
-                {
-                    attackDone = true;
-                    print("ATTACK!");
-                    AttackHitDetection();
-                    //Do hit detection
-                }
-                if(attackTimer >= attackDuration)
-                {
-                    isAttacking = false;
-                }
-            }
-        }
-        [SerializeField]
-        float wtf;
-        private void AttackHitDetection()
-        {
-            RaycastHit hit;
-            Vector3 aimOrigin = AttackOrigin(), aimPoint = AttackOrigin() + _mainCamera.transform.forward.normalized * wtf * attackRange;
-            Vector3 shotDir = (aimPoint - aimOrigin).normalized;
-            shotPoint1 = AttackOrigin(); shotPoint2 = shotPoint1 + shotDir * attackRange;
-            if (Physics.Raycast(_mainCamera.transform.position, _mainCamera.transform.forward.normalized * wtf, out hit, attackRange, attackMask))
-            {
-                shotDir = hit.point - AttackOrigin();
-                shotPoint2 = hit.point;
-            }
-            Instantiate(attackPrefab, AttackOrigin(), Quaternion.LookRotation(shotDir.normalized));
-        }
-
-        void AimTest()
-        {
-            RaycastHit hit;
-            gizmosAimOrigin = AttackOrigin(); gizmosAimPoint = AttackOrigin() + _mainCamera.transform.forward.normalized * wtf * attackRange;
-            Vector3 shotDir = (gizmosAimPoint - gizmosAimPoint).normalized;
-            if (Physics.Raycast(_mainCamera.transform.position, _mainCamera.transform.forward.normalized * wtf, out hit, attackRange, attackMask))
-            {
-                shotDir = hit.point - AttackOrigin();
-                gizmosAimPoint = hit.point;
-            }
-        }
-
-        private Vector3 AttackOrigin()
-        {
-            return planeGraphic.position + planeGraphic.right * attackOriginOffset.x + planeGraphic.up * attackOriginOffset.y + planeGraphic.forward * attackOriginOffset.z;
-        }
+        
 
         private void JumpAndGravity()
         {
@@ -391,7 +325,7 @@ namespace StarterAssets
                 }
 
                 // Jump
-                if (_input.jump && _jumpTimeoutDelta <= 0.0f)
+                if (false && _input.jump && _jumpTimeoutDelta <= 0.0f)
                 {
                     // the square root of H * -2 * G = how much velocity needed to reach desired height
                     _verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
@@ -445,7 +379,71 @@ namespace StarterAssets
             if (lfAngle > 360f) lfAngle -= 360f;
             return Mathf.Clamp(lfAngle, lfMin, lfMax);
         }
+        private void AttackQuery()
+        {
+            if (!isAttacking && _input.attack)
+            {
+                attackTimer = 0f;
+                attackDone = false;
+                isAttacking = true;
+                _input.jump = false;
+                _animator.SetTrigger("attack");
+            }
+        }
 
+        private void AttackUpdate()
+        {
+            AimTest();
+            if (!isAttacking)
+            {
+                return;
+            }
+            if (attackTimer < attackDuration)
+            {
+                attackTimer += Time.deltaTime;
+                if (!attackDone && attackTimer > attackTime)
+                {
+                    attackDone = true;
+                    AttackHitDetection();
+                    //Do hit detection
+                }
+                if (attackTimer >= attackDuration)
+                {
+                    isAttacking = false;
+                }
+            }
+        }
+        float wtf = 1f;
+        private void AttackHitDetection()
+        {
+            RaycastHit hit;
+            Vector3 aimOrigin = AttackOrigin(), aimPoint = AttackOrigin() + _mainCamera.transform.forward.normalized * wtf * attackRange;
+            Vector3 shotDir = (aimPoint - aimOrigin).normalized;
+            shotPoint1 = AttackOrigin(); shotPoint2 = shotPoint1 + shotDir * attackRange;
+            if (Physics.Raycast(_mainCamera.transform.position, _mainCamera.transform.forward.normalized * wtf, out hit, attackRange, attackMask))
+            {
+                shotDir = hit.point - AttackOrigin();
+                shotPoint2 = hit.point;
+            }
+            Instantiate(attackPrefab, AttackOrigin(), Quaternion.LookRotation(shotDir.normalized));
+        }
+
+        void AimTest()
+        {
+            RaycastHit hit;
+            gizmosAimOrigin = AttackOrigin(); gizmosAimPoint = AttackOrigin() + _mainCamera.transform.forward.normalized * wtf * attackRange;
+            Vector3 shotDir = (gizmosAimPoint - gizmosAimPoint).normalized;
+            if (Physics.Raycast(_mainCamera.transform.position, _mainCamera.transform.forward.normalized * wtf, out hit, attackRange, attackMask))
+            {
+                shotDir = hit.point - AttackOrigin();
+                gizmosAimPoint = hit.point;
+            }
+        }
+
+        private Vector3 AttackOrigin()
+        {
+            return planeGraphic.position + planeGraphic.right * attackOriginOffset.x + planeGraphic.up * attackOriginOffset.y + planeGraphic.forward * attackOriginOffset.z;
+        }
         private void OnDrawGizmosSelected()
         {
             Color transparentGreen = new Color(0.0f, 1.0f, 0.0f, 0.35f);
@@ -458,7 +456,6 @@ namespace StarterAssets
             Gizmos.DrawSphere(
                 new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z),
                 GroundedRadius);
-
             Gizmos.color = Color.magenta;
             Gizmos.DrawSphere(AttackOrigin(), 0.1f);
         }

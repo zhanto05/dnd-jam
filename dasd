@@ -1,0 +1,60 @@
+[33mcommit ee02cad778f18aa0b0ee74d7b3f4597ad9c32725[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: unknown <zhanto05@gmail.com>
+Date:   Thu Dec 3 14:58:00 2026 +0500
+
+    basic shooting mechanics
+
+[33mcommit 6df24d4c8b0ba2196c1cbf4c31648c0114671921[m
+Author: whipspiders <phrynidae@gmail.com>
+Date:   Thu Dec 3 14:03:59 2026 +0500
+
+    bullet prefab
+
+[33mcommit 199fbddc10f4e78226915d4cecbe316265d9b6b9[m
+Author: whipspiders <phrynidae@gmail.com>
+Date:   Thu Dec 3 13:47:07 2026 +0500
+
+    entity prefab
+
+[33mcommit 5088384c9e3ab6381110004f9d16fb4b88e00237[m
+Author: unknown <zhanto05@gmail.com>
+Date:   Thu Dec 3 13:14:09 2026 +0500
+
+    added attack to character controller
+
+[33mcommit e487bc188d307e58e180d9a3c9a941a66a0c2c29[m
+Author: whipspiders <phrynidae@gmail.com>
+Date:   Thu Dec 3 12:22:33 2026 +0500
+
+    + test movement
+
+[33mcommit d0d79321479f56ce87c108db24e9fff728dec977[m
+Merge: 774e643 88e860e
+Author: whipspiders <phrynidae@gmail.com>
+Date:   Thu Dec 3 12:04:52 2026 +0500
+
+    Merge branch 'main' of https://github.com/zhanto05/dnd-jam
+
+[33mcommit 774e643468e6adcf8c7b590aaa69193cedd6327d[m
+Author: whipspiders <phrynidae@gmail.com>
+Date:   Thu Dec 3 12:04:25 2026 +0500
+
+    organized project
+
+[33mcommit 88e860ed0a03d20ebdaa2cd153a6801ced7d73c0[m
+Author: unknown <zhanto05@gmail.com>
+Date:   Thu Dec 3 11:40:33 2026 +0500
+
+    git lfs configured
+
+[33mcommit 9cd20e2bcc55bfce798bf7725e0e81799d89d310[m
+Author: unknown <zhanto05@gmail.com>
+Date:   Thu Dec 3 11:25:10 2026 +0500
+
+    gitignore added
+
+[33mcommit c34df3e3b04902f328acff78cb028ea44bd414f9[m
+Author: unknown <zhanto05@gmail.com>
+Date:   Thu Dec 3 11:11:58 2026 +0500
+
+    initial commit

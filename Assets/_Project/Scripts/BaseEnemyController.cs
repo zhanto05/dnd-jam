@@ -1,0 +1,196 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class BaseEnemyController : MonoBehaviour
+{
+    public Animator anim;
+    public GameObject graphic;
+    public CharacterController controller;
+
+    
+
+
+    [Header("Physics Stats")]
+    [SerializeField]
+    Vector3 groundCheckOffset;
+    [SerializeField]
+    float groundCheckRadius;
+    [SerializeField]
+    LayerMask groundLayers;
+    [SerializeField]
+    Vector3 velocity;
+    [SerializeField]
+    float gravity;
+    [SerializeField]
+    float terminalVelocity;
+
+    public class StateScheduler
+    {
+        EnemyState currentState, previousState;
+        public EnemyState GetCurrentState()
+        {
+            return currentState;
+        }
+        public bool ScheduleState(EnemyState state)
+        {
+            //if trying to schedule to the same state as the current, do nothing and return false
+            if (state == currentState)
+            {
+                return false;
+            }
+            //if the currentState is null, set it to a new state and return true
+            if (currentState == null)
+            {
+                currentState = state;
+                return true;
+            }
+            //otherwise, return false
+            return false;
+        }
+        public bool InterruptState(EnemyState state)
+        {
+            //if the currentState is null, schedule the new state and return false
+            if (currentState == null)
+            {
+                ScheduleState(state);
+                return false;
+            }
+            //if trying to interrupt current state with itself do nothing and return false (subject to change?)
+            if (state == currentState)
+            {
+                return false;
+            }
+            //if the current state is different from the new state, interrupt the current state before overwriting it
+            currentState.Interrupt(state);
+            currentState = state;
+            currentState.Initialize();
+            return true;
+        }
+        public void Run()
+        {
+            //check if the current state exists
+            if (currentState != null)
+            {
+                // if the current state isn't the same as the previous, run the current state's initialize method
+                if (currentState != previousState)
+                {
+                    currentState.Initialize();
+                }
+                //run the current state's execution method
+                //NOTE: if the state reaches its finish condition, it will automatically call its finish method
+                currentState.Execute();
+                //if the currentState is finished, set the current state to null
+                if (currentState.isFinished())
+                {
+                    currentState = null;
+                }
+            }
+            previousState = currentState;
+        }
+        public bool isBusy()
+        {
+            return currentState != null;
+        }
+        public string currentStateName()
+        {
+            return currentState.GetType().Name;
+        }
+    }
+
+    public class EnemyState
+    {
+        public float intensityCost = 0f;
+        protected BaseEnemyController ParentBase { get; }
+        protected EnemyState(BaseEnemyController parentBase)
+        {
+            ParentBase = parentBase;
+        }
+
+        public virtual void Initialize()
+        {
+        }
+        public virtual void Execute()
+        {
+            if (isFinished())
+            {
+                Finish();
+            }
+        }
+        public virtual void Finish()
+        {
+
+        }
+        public virtual void Interrupt(EnemyState interruptor)
+        {
+
+        }
+        public virtual bool isFinished()
+        {
+            return false;
+        }
+    }
+    protected StateScheduler scheduler = new StateScheduler();
+
+    // Start is called before the first frame update
+    protected virtual void Start()
+    {
+        controller = GetComponent<CharacterController>();
+    }
+
+    protected virtual void Update()
+    {
+        PhysicsStep();
+    }
+
+    public Vector3 playerDistance()
+    {
+        return Vector3.zero;
+    }
+
+    protected virtual void PhysicsStep()
+    {
+        Gravity();
+        GroundedCheck();
+        Move();
+    }
+
+    bool Grounded;
+    private void GroundedCheck()
+    {
+        // set sphere position, with offset
+        Vector3 spherePosition = transform.position + groundCheckOffset;
+        Grounded = Physics.CheckSphere(spherePosition, groundCheckRadius, groundLayers,
+            QueryTriggerInteraction.Ignore);
+    }
+
+    protected virtual void Gravity()
+    {
+        if (Grounded)
+        {
+            if (velocity.y < 0.0f)
+            {
+                velocity.y = -2f;
+            }
+        }
+        else
+        {
+        }
+
+        // apply gravity over time if above terminal (multiply by delta time twice to linearly speed up over time)
+        if (velocity.y > terminalVelocity)
+        {
+            velocity.y += gravity * Time.deltaTime;
+        }
+    }
+    protected virtual void Move()
+    {
+        controller.Move(velocity * Time.deltaTime);
+    }
+
+    protected virtual void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawSphere(transform.position + groundCheckOffset, groundCheckRadius);
+    }
+}
