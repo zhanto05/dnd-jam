@@ -8,6 +8,7 @@ namespace StarterAssets
 {
     public partial class StarterAssetsDeployMenu : ScriptableObject
     {
+        /*
         // prefab paths
         private const string PlayerArmaturePrefabName = "PlayerArmature";
 
@@ -50,6 +51,7 @@ namespace StarterAssets
         [MenuItem(MenuRoot + "/Reset Third Person Controller Capsule", false)]
         static void ResetThirdPersonControllerCapsule()
         {
+            return;
             var thirdPersonControllers = FindObjectsByType<ThirdPersonController>(FindObjectsSortMode.None);
             var player = thirdPersonControllers.FirstOrDefault(controller =>
                 !controller.GetComponent<Animator>() && controller.CompareTag(PlayerTag));
@@ -78,6 +80,7 @@ namespace StarterAssets
                 // cameras
                 CheckCameras(playerGameObject.transform, GetThirdPersonPrefabPath());
             }
+            
         }
 
         static string GetThirdPersonPrefabPath()
@@ -98,5 +101,6 @@ namespace StarterAssets
 
             return null;
         }
+    */
     }
 }

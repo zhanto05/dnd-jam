@@ -19,6 +19,7 @@ public class GameControllerScript : MonoBehaviour
 
     public GameObject player;
     public List<BaseEnemyController> charmedEnemies = new List<BaseEnemyController>();
+    public DialogueUIController dialogueUIController;
 
     public bool DetectPair(BaseEnemyController enemy)
     {
@@ -51,5 +52,23 @@ public class GameControllerScript : MonoBehaviour
             return;
         }
         charmedEnemies.Remove(enemy);
+    }
+
+    public void BeginDialogueScreen(MonsterDialogueData monster1, MonsterDialogueData monster2)
+    {
+        //pause game
+        if (dialogueUIController.isInTimeout())
+        {
+            return;
+        }
+        PauseController.instance.SetDialoguePause(true);
+        dialogueUIController.BeginDialogue(monster1, monster2);
+    }
+
+    public void ExitDialogueScreen()
+    {
+        dialogueUIController.ExitDialogue();
+        PauseController.instance.SetDialoguePause(false);
+        //unpause game
     }
 }

@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharmBulletScript
   speed: 8
+  lifetime: 3
   rb: {fileID: 4597969642735822306}
   terrainMask: 7
   entityMask: 6

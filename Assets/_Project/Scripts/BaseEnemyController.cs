@@ -11,6 +11,11 @@ public class BaseEnemyController : MonoBehaviour
     public enum MonsterType { Test, Slime, Mimic, Golem, Knight};
     [Header("Monster Type")]
     public MonsterType type;
+    public MonsterDialogueData dialogueData;
+    [SerializeField]
+    protected ParticleSystem charmIndicator;
+    [SerializeField]
+    protected ParticleSystem pairIndicator;
 
     [Header("Physics Stats")]
     [SerializeField]
@@ -25,6 +30,31 @@ public class BaseEnemyController : MonoBehaviour
     float gravity;
     [SerializeField]
     float terminalVelocity;
+
+
+    protected void SetCharmIndicator(bool state)
+    {
+        if (state && charmIndicator.isStopped)
+        {
+            charmIndicator.Play();
+            print("trying to start charm indicator!");
+        }
+        else if (charmIndicator.isPlaying)
+        {
+            charmIndicator.Stop();
+        }
+    }
+    protected void SetPairIndicator(bool state)
+    {
+        if (state && pairIndicator.isStopped)
+        {
+            pairIndicator.Play();
+        }
+        else if (pairIndicator.isPlaying)
+        {
+            pairIndicator.Stop();
+        }
+    }
 
     public class StateScheduler
     {
@@ -170,6 +200,9 @@ public class BaseEnemyController : MonoBehaviour
     {
 
     }
+
+    public bool isPaired;
+    public BaseEnemyController pairedMonster;
     public virtual void OnPairTo(BaseEnemyController other)
     {
 

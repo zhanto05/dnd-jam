@@ -23,11 +23,11 @@ public class TestMonsterController : BaseEnemyController
         public CharmState(TestMonsterController cont) : base(cont) { parent = cont; }
         public override void Initialize()
         {
-            base.Initialize();
             timer = 0f;
             phase = 0;
             once = false;
             finish = false;
+            base.Initialize();
         }
         public override void Execute()
         {
@@ -41,6 +41,7 @@ public class TestMonsterController : BaseEnemyController
                         phase++;
                         yVel = 0f;
                         vel = Vector3.zero;
+                        parent.SetCharmIndicator(true);
                     }
                     break;
                 case 1:
@@ -104,6 +105,17 @@ public class TestMonsterController : BaseEnemyController
             }
             base.Execute();
         }
+
+        public override void Finish()
+        {
+            base.Finish(); GameControllerScript.instance.UnlogCharmedEnemy(parent); parent.SetCharmIndicator(false);
+        }
+
+        public override void Interrupt(EnemyState interruptor)
+        {
+            base.Interrupt(interruptor); //parent.SetCharmIndicator(false);
+        }
+
         public override bool isFinished()
         {
             return finish;
@@ -123,6 +135,7 @@ public class TestMonsterController : BaseEnemyController
         float yVel;
         Vector3 vel;
         bool finish;
+        bool charmFx;
         public PairState(TestMonsterController cont, TestMonsterController other_, bool isAnchor_) : base(cont) { parent = cont; other = other_; isAnchor = isAnchor_; }
         public override void Initialize()
         {
@@ -133,10 +146,17 @@ public class TestMonsterController : BaseEnemyController
             finish = false;
             yVel = 0f;
             vel = Vector3.zero;
+            charmFx = false;
+            parent.SetCharmIndicator(true);
         }
         public override void Execute()
         {
             timer += Time.deltaTime;
+            if (!charmFx)
+            {
+                parent.SetCharmIndicator(true);
+                charmFx = true;
+            }
             if (isAnchor) {
                 AnchorBehavior();
             }
@@ -218,6 +238,13 @@ public class TestMonsterController : BaseEnemyController
             }
         }
 
+        public override void Finish()
+        {
+            base.Finish(); parent.isPaired = true;
+            other.isPaired = true; parent.SetCharmIndicator(false);
+            parent.SetPairIndicator(true);
+        }
+
         void AnchorBehavior()
         {
             parent.velocity = Vector3.zero;
@@ -277,7 +304,6 @@ public class TestMonsterController : BaseEnemyController
         scheduler.ScheduleState(new IdleState(this));
     }
 
-    public bool charmed;
     [SerializeField]
     bool charm;
     [SerializeField]
@@ -300,12 +326,14 @@ public class TestMonsterController : BaseEnemyController
     public override void OnPairTo(BaseEnemyController other)
     {
         base.OnPairTo(other);
+        pairedMonster = other;
         GameControllerScript.instance.UnlogCharmedEnemy(this);
         scheduler.InterruptState(new PairState(this, other.gameObject.GetComponent<TestMonsterController>(), false));
     }
     public override void OnPairedTo(BaseEnemyController other)
     {
         base.OnPairedTo(other);
+        pairedMonster = other;
         GameControllerScript.instance.UnlogCharmedEnemy(this);
         scheduler.InterruptState(new PairState(this, other.gameObject.GetComponent<TestMonsterController>(), true));
     }

@@ -5,6 +5,8 @@ public class CharmBulletScript : MonoBehaviour
     [SerializeField]
     float speed;
     [SerializeField]
+    float lifetime;
+    [SerializeField]
     Rigidbody rb;
     [SerializeField]
     int terrainMask;
@@ -16,6 +18,7 @@ public class CharmBulletScript : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         rb.linearVelocity = transform.forward * speed;
+        Destroy(gameObject, lifetime);
     }
 
     // Update is called once per frame
@@ -26,7 +29,7 @@ public class CharmBulletScript : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        print(other.gameObject.name + " on layer " + other.gameObject.layer);
+        //print(other.gameObject.name + " on layer " + other.gameObject.layer);
         if (other.gameObject.layer != terrainMask && other.gameObject.layer != entityMask)
         {
             return;
@@ -36,7 +39,12 @@ public class CharmBulletScript : MonoBehaviour
             Despawn();
             return;
         }
-        if (other.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemyController))
+        /*ignore objects that:
+         * A) dont have an enemy controller script
+         * B) are already charmed
+         * C) are already paired to another enemy
+         * */
+        if (other.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemyController) && !GameControllerScript.instance.charmedEnemies.Contains(enemyController) && !enemyController.isPaired)
         {
             enemyController.OnCharm();
             Despawn();
