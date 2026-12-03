@@ -8,13 +8,17 @@ public class BaseEnemyController : MonoBehaviour
     public GameObject graphic;
     public CharacterController controller;
 
+    public enum MonsterType { Test, Slime, Mimic, Golem, Knight};
+    [Header("Monster Type")]
+    public MonsterType type;
+
     [Header("Physics Stats")]
     [SerializeField]
     Vector3 groundCheckOffset;
     [SerializeField]
     float groundCheckRadius;
     [SerializeField]
-    LayerMask groundLayers;
+    public LayerMask groundLayers;
     [SerializeField]
     protected Vector3 velocity;
     [SerializeField]
@@ -166,7 +170,14 @@ public class BaseEnemyController : MonoBehaviour
     {
 
     }
+    public virtual void OnPairTo(BaseEnemyController other)
+    {
 
+    }
+    public virtual void OnPairedTo(BaseEnemyController other)
+    {
+
+    }
     public Vector3 playerDistance()
     {
         return GameControllerScript.instance.player.transform.position - transform.position;

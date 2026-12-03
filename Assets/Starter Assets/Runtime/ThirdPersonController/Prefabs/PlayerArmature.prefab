@@ -1156,8 +1156,8 @@ MonoBehaviour:
   BottomClamp: -30
   CameraAngleOverride: 0
   LockCameraPosition: 0
-  _animatorObject: {fileID: 9151839151694598834}
-  planeGraphic: {fileID: 2895415368787341155}
+  _animatorObject: {fileID: 7477356532788716894}
+  planeGraphic: {fileID: 7794504014220269489}
   attackOriginOffset: {x: -0.5, y: 0.25, z: -1}
   attackRange: 64
   attackDuration: 0.5
@@ -2995,7 +2995,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2895415368787341155
 Transform:
   m_ObjectHideFlags: 0
