@@ -8,9 +8,6 @@ public class BaseEnemyController : MonoBehaviour
     public GameObject graphic;
     public CharacterController controller;
 
-    
-
-
     [Header("Physics Stats")]
     [SerializeField]
     Vector3 groundCheckOffset;
@@ -19,7 +16,7 @@ public class BaseEnemyController : MonoBehaviour
     [SerializeField]
     LayerMask groundLayers;
     [SerializeField]
-    Vector3 velocity;
+    protected Vector3 velocity;
     [SerializeField]
     float gravity;
     [SerializeField]
@@ -132,6 +129,28 @@ public class BaseEnemyController : MonoBehaviour
     }
     protected StateScheduler scheduler = new StateScheduler();
 
+
+    /*public class CharmState : EnemyState
+    {
+        BaseEnemyController parent;
+        float timer;
+        int phase;
+        bool once;
+        protected CharmState(BaseEnemyController cont) : base(cont) { parent = cont; }
+        public override void Initialize()
+        {
+            base.Initialize();
+            timer = 0f;
+            phase = 0;
+            once = false;
+        }
+        public override void Execute()
+        {
+
+            base.Execute();
+        }
+    }*/
+
     // Start is called before the first frame update
     protected virtual void Start()
     {
@@ -140,12 +159,17 @@ public class BaseEnemyController : MonoBehaviour
 
     protected virtual void Update()
     {
-        PhysicsStep();
+        
+    }
+
+    public virtual void OnCharm()
+    {
+
     }
 
     public Vector3 playerDistance()
     {
-        return Vector3.zero;
+        return GameControllerScript.instance.player.transform.position - transform.position;
     }
 
     protected virtual void PhysicsStep()
@@ -188,9 +212,24 @@ public class BaseEnemyController : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
     }
 
+    protected virtual void ForceMove(Vector3 vel)
+    {
+        controller.Move(vel * Time.deltaTime);
+    }
+
     protected virtual void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;
         Gizmos.DrawSphere(transform.position + groundCheckOffset, groundCheckRadius);
+    }
+
+    protected float FloorDistance()
+    {
+        RaycastHit hit;
+        if(Physics.Raycast(transform.position + groundCheckOffset, Vector3.down, out hit, 32f, groundLayers))
+        {
+            return hit.distance;
+        }
+        return -1f;
     }
 }
