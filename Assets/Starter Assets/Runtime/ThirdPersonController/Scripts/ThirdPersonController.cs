@@ -124,6 +124,8 @@ namespace StarterAssets
         }
 
         [SerializeField]
+        Transform planeGraphic;
+        [SerializeField]
         Vector3 attackOriginOffset;
         [SerializeField]
         float attackRange;
@@ -135,6 +137,13 @@ namespace StarterAssets
         [SerializeField]
         float attackTimer;
         public bool isAttacking;
+        [SerializeField]
+        LayerMask attackMask;
+        [SerializeField]
+        GameObject attackPrefab;
+
+        Vector3 shotPoint1, shotPoint2;
+        Vector3 gizmosAimOrigin, gizmosAimPoint;
 
         private void Awake()
         {
@@ -307,6 +316,7 @@ namespace StarterAssets
 
         private void AttackUpdate()
         {
+            AimTest();
             if (!isAttacking)
             {
                 return;
@@ -327,11 +337,38 @@ namespace StarterAssets
                 }
             }
         }
+        [SerializeField]
+        float wtf;
         private void AttackHitDetection()
         {
-
+            RaycastHit hit;
+            Vector3 aimOrigin = AttackOrigin(), aimPoint = AttackOrigin() + _mainCamera.transform.forward.normalized * wtf * attackRange;
+            Vector3 shotDir = (aimPoint - aimOrigin).normalized;
+            shotPoint1 = AttackOrigin(); shotPoint2 = shotPoint1 + shotDir * attackRange;
+            if (Physics.Raycast(_mainCamera.transform.position, _mainCamera.transform.forward.normalized * wtf, out hit, attackRange, attackMask))
+            {
+                shotDir = hit.point - AttackOrigin();
+                shotPoint2 = hit.point;
+            }
+            Instantiate(attackPrefab, AttackOrigin(), Quaternion.LookRotation(shotDir.normalized));
         }
 
+        void AimTest()
+        {
+            RaycastHit hit;
+            gizmosAimOrigin = AttackOrigin(); gizmosAimPoint = AttackOrigin() + _mainCamera.transform.forward.normalized * wtf * attackRange;
+            Vector3 shotDir = (gizmosAimPoint - gizmosAimPoint).normalized;
+            if (Physics.Raycast(_mainCamera.transform.position, _mainCamera.transform.forward.normalized * wtf, out hit, attackRange, attackMask))
+            {
+                shotDir = hit.point - AttackOrigin();
+                gizmosAimPoint = hit.point;
+            }
+        }
+
+        private Vector3 AttackOrigin()
+        {
+            return planeGraphic.position + planeGraphic.right * attackOriginOffset.x + planeGraphic.up * attackOriginOffset.y + planeGraphic.forward * attackOriginOffset.z;
+        }
 
         private void JumpAndGravity()
         {
@@ -421,6 +458,20 @@ namespace StarterAssets
             Gizmos.DrawSphere(
                 new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z),
                 GroundedRadius);
+
+            Gizmos.color = Color.magenta;
+            Gizmos.DrawSphere(AttackOrigin(), 0.1f);
+        }
+
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawSphere(shotPoint1, 0.25f);
+            Gizmos.color = Color.red;
+            Gizmos.DrawSphere(shotPoint2, 0.1f);
+            Gizmos.DrawLine(shotPoint1, shotPoint2);
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawLine(gizmosAimOrigin, gizmosAimPoint);
         }
 
         private void OnFootstep(AnimationEvent animationEvent)
