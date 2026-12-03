@@ -183,11 +183,13 @@ public class TestMonsterController : BaseEnemyController
                             timer = 0f;
                             phase++;
                             vel = Vector3.zero;
+                            targetHeight = other.FloorDistance() + 2f;
                         }
                         break;
                     }
                 case 2:
                     {
+                        targetHeight = other.FloorDistance() + 2f;
                         float floorDist = parent.FloorDistance();
                         float heightError = targetHeight - parent.FloorDistance();
                         if (floorDist < 0f)
@@ -288,7 +290,7 @@ public class TestMonsterController : BaseEnemyController
         }
         else
         {
-            if (!GameControllerScript.instance.charmedEnemies.Contains(this))
+            if (!GameControllerScript.instance.charmedEnemies.Contains(this) && scheduler.GetCurrentState().GetType() != typeof(PairState))
             {
                 scheduler.InterruptState(new CharmState(this));
                 GameControllerScript.instance.LogCharmedEnemy(this);
