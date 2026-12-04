@@ -1,11 +1,71 @@
 using UnityEngine;
+using System.Collections.Generic;
+using System;
 
 [CreateAssetMenu(fileName = "MonsterDialogueData", menuName = "Scriptable Objects/MonsterDialogueData")]
 public class MonsterDialogueData : ScriptableObject
 {
-    public TestMonsterController.MonsterType type;
+    public BaseEnemyController.MonsterType type;
+    public enum Temper { Angry, Pickme, Sad};
+    public Temper temper;
     public string speciesName;
     public Sprite dialoguePortrait;
-    public string[] dialogueOpener;
-    public string[] dialogueResponse;
+
+    public DialogueData dialogueDataTest;
+
+    public string dialogueOpener;
+
+
+    [System.Serializable]
+    public class DialogueData
+    {
+        public List<DialogueOption> dialogue;
+    }
+
+    [System.Serializable]
+    public class DialogueOption
+    {
+        
+        [Multiline]
+        public string phrase;
+        [Multiline]
+        public string rightAnswer;
+        [Multiline]
+        public string wrongAnswer1;
+        [Multiline]
+        public string wrongAnswer2;
+    }
+    [SerializeField]
+    string toJson;
+
+    [SerializeField]
+    bool doLoadDromJson;
+    [SerializeField]
+    string fromJson;
+
+    private void OnValidate()
+    {
+        if (dialogueDataTest != null)
+        {
+            toJson = ToJson(dialogueDataTest);
+        }
+        if (doLoadDromJson && !string.IsNullOrEmpty(fromJson))
+        {
+            dialogueDataTest = LoadFromJson(fromJson);
+            fromJson = null;
+            doLoadDromJson = false;
+        }
+    }
+
+    public string ToJson(DialogueData dialogueDatas)
+    {
+        return JsonUtility.ToJson(dialogueDatas, true);
+    }
+
+    public DialogueData LoadFromJson(string text)
+    {
+        MonsterDialogueData.DialogueData dialogueData = JsonUtility.FromJson<DialogueData>(fromJson);
+        return dialogueData;
+    }
+
 }

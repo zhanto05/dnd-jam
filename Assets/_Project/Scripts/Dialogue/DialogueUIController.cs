@@ -62,7 +62,7 @@ public class DialogueUIController : MonoBehaviour
         portraitLeft.sprite = monster1.dialoguePortrait;
         portraitRight.sprite = monster2.dialoguePortrait;
 
-        dialogueText = monster1.dialogueOpener[Random.Range(0, monster1.dialogueOpener.Length)];
+        dialogueText = monster1.dialogueOpener;
         t = 0f;
         textControl.visibleCharacters = 0;
         active = true;

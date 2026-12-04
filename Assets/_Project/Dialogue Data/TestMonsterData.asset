@@ -13,9 +13,24 @@ MonoBehaviour:
   m_Name: TestMonsterData
   m_EditorClassIdentifier: top-assembly::MonsterDialogueData
   type: 1
+  temper: 0
   speciesName: Slime
   dialoguePortrait: {fileID: 21300000, guid: 9c87432160c2e03448ba351c204b652f, type: 3}
-  dialogueOpener:
-  - This is test dialogue. <wavy>This is wavy dialogue.</wavy> <shaky>This is shaky dialogue.</shaky> This is dialogue...<delay amt=0.5> with delay!
-  dialogueResponse:
-  - 
+  dialogueDataTest:
+    dialogue:
+    - phrase: PUT QUESTION 1 HERE
+      rightAnswer: RIGHT ANSWER TO QUESTION 1
+      wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 1
+      wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 1
+    - phrase: PUT QUESTION 2 HERE
+      rightAnswer: RIGHT ANSWER TO QUESTION 2
+      wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 2
+      wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 2
+    - phrase: PUT QUESTION 3 HERE
+      rightAnswer: RIGHT ANSWER TO QUESTION 3
+      wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 3
+      wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 3
+  dialogueOpener: 1
+  toJson: "{\n    \"dialogue\": [\n        {\n            \"phrase\": \"PUT QUESTION 1 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 1\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 1\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 1\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 2 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 2\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 2\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 2\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 3 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 3\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 3\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 3\"\n        }\n    ]\n}"
+  doLoadDromJson: 0
+  fromJson: 
