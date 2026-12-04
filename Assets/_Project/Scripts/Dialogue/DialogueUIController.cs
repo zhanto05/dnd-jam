@@ -10,15 +10,88 @@ public class DialogueUIController : MonoBehaviour
     public DialogueState dialogState;
     [SerializeField]
     PlayerInput _playerInput;
+    [System.Serializable]
+    public class DialogueUIData
+    {
+        [Header("Flash")]
+        public Vector2 flashTime;
+        public AnimationCurve flashCurve;
+        public Gradient flashGradient;
+
+        [Header("Transition")]
+        public Vector2 transitionTime;
+        public Rect transitionInitial;
+        public Rect transitionFinal;
+
+        [Header("Background")]
+        public float backgroundEnableTime;
+
+
+        [Header("Left Portrait")]
+        public Vector2 portraitLeftSlideTime;
+        public Rect portraitLeftHidden;
+        public Rect portraitLeftRevealed;
+
+
+        [Header("Right Portrait")]
+        public Vector2 portraitRightSlideTime;
+        public Rect portraitRightHidden;
+        public Rect portraitRightRevealed;
+
+        [Header("Lovebar")]
+        public Vector2 loveBarSlideTime;
+        public Rect loveBarHidden;
+        public Rect loveBarRevealed;
+
+        [Header("Cheer")]
+        public Vector2 cheerPortraitSlideTime;
+        public Rect cheerPortraitHidden;
+        public Rect cheerPortraitRevealed;
+
+        public float totalDuration;
+        public float animSpeed;
+
+        public float startTextTime;
+    }
+
+    public void ModifyRectTransform(RectTransform rectTransform, Rect a, Rect b, float t)
+    {
+        rectTransform.anchoredPosition = Vector2.Lerp(a.position, b.position, t);
+        rectTransform.sizeDelta = Vector2.Lerp(a.size, b.size, t);
+    }
+
+    [SerializeField]
+    DialogueUIData uiData;
 
     [Header("BG/Overlay")]
     [SerializeField]
     CanvasGroup parentGroup;
+    [SerializeField]
+    Image flashImage;
+
+    [Header("Transition Effct")]
+    [SerializeField]
+    Image transitionImage;
+
+    [Header("Background")]
+    [SerializeField]
+    Image bgImage;
+    [SerializeField]
+    Image bgOverlayImage;
+
     [Header("Portraits")]
     [SerializeField]
     Image portraitLeft;
     [SerializeField]
     Image portraitRight;
+    [SerializeField]
+    bool test;
+
+    [Header("Love Bar")]
+    [SerializeField]
+    RectTransform loveBarRect;
+    [SerializeField]
+    Image loveBarFill;
 
     [Header("Text")]
     [SerializeField]
@@ -28,23 +101,12 @@ public class DialogueUIController : MonoBehaviour
     float scrollSpeed;
     float timePerChar;
 
+    [Header("Cheer Portrait")]
+    [SerializeField]
+    Image cheerImage;
 
-    [SerializeField]
-    bool test;
-    [SerializeField]
-    Rect portraitLeftHidden;
-    [SerializeField]
-    Rect portraitLeftRevealed;
-    [SerializeField]
-    Rect portraitRightHidden;
-    [SerializeField]
-    Rect portraitRightRevealed;
 
     float t;
-    [SerializeField]
-    float animSpeed;
-    [SerializeField]
-    float openDuration;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -78,11 +140,11 @@ public class DialogueUIController : MonoBehaviour
     {
         if (active)
         {
-            t = Mathf.Clamp(t + Time.unscaledDeltaTime * animSpeed, 0f, openDuration);
+            t = Mathf.Clamp(t + Time.unscaledDeltaTime * uiData.animSpeed, 0f, uiData.totalDuration);
             switch (dialogState)
             {
                 case DialogueState.Standby:
-                    if(t > 0.9f)
+                    if(t > uiData.startTextTime)
                     {
                         StartDialogue();
                     }
@@ -100,16 +162,29 @@ public class DialogueUIController : MonoBehaviour
         }
         else
         {
-            t = Mathf.Clamp(t - Time.unscaledDeltaTime * animSpeed, 0f, openDuration);
+            t = 0f;
         }
 
-        parentGroup.alpha = t;
-        portraitLeft.rectTransform.anchoredPosition = Vector2.Lerp(portraitLeftHidden.position, portraitLeftRevealed.position, easeOutPow(scaledT(t, 0f, 1f), 4f));
-        portraitLeft.rectTransform.sizeDelta = Vector2.Lerp(portraitLeftHidden.size, portraitLeftRevealed.size, scaledT(t, 0.5f, 1f));
-        portraitRight.rectTransform.anchoredPosition = Vector2.Lerp(portraitRightHidden.position, portraitRightRevealed.position, easeOutPow(scaledT(t, 0f, 1f), 4f));
-        portraitRight.rectTransform.sizeDelta = Vector2.Lerp(portraitRightHidden.size, portraitRightRevealed.size, scaledT(t, 0.5f, 1f));
+        float tFlash = scaledT(t, uiData.flashTime);
+        float tTransition = scaledT(t, uiData.transitionTime);
+        float tPortraitLeftSlide = scaledT(t, uiData.portraitLeftSlideTime);
+        float tPortraitRightSlide = scaledT(t, uiData.portraitRightSlideTime);
+        float tLoveBarSlide = scaledT(t, uiData.loveBarSlideTime);
+        float tCheerPortraitSlide = scaledT(t, uiData.cheerPortraitSlideTime);
 
-        if(isInTimeout())
+
+        parentGroup.alpha = t;
+        flashImage.color = uiData.flashGradient.Evaluate(uiData.flashCurve.Evaluate(tFlash));
+        ModifyRectTransform(transitionImage.rectTransform, uiData.transitionInitial, uiData.transitionFinal, tTransition);
+        bgImage.enabled = t > uiData.backgroundEnableTime;
+        bgOverlayImage.enabled = t > uiData.backgroundEnableTime;
+        ModifyRectTransform(portraitLeft.rectTransform, uiData.portraitLeftHidden, uiData.portraitLeftRevealed, easeOutPow(tPortraitLeftSlide, 4f));
+        ModifyRectTransform(portraitRight.rectTransform, uiData.portraitRightHidden, uiData.portraitRightRevealed, easeOutPow(tPortraitRightSlide, 4f));
+        ModifyRectTransform(loveBarRect, uiData.loveBarHidden, uiData.loveBarRevealed, easeOutPow(tLoveBarSlide, 4f));
+        ModifyRectTransform(cheerImage.rectTransform, uiData.cheerPortraitHidden, uiData.cheerPortraitRevealed, tCheerPortraitSlide);
+
+
+        if (isInTimeout())
         {
             timeoutTimer -= Time.unscaledDeltaTime;
         }
@@ -201,6 +276,11 @@ public class DialogueUIController : MonoBehaviour
 
     float scaledT(float t_, float min, float max)
     {
+        return Mathf.Clamp01((t_ - min) / (max - min));
+    }
+    float scaledT(float t_, Vector2 timeData)
+    {
+        float min = timeData.x, max = min + timeData.y;
         return Mathf.Clamp01((t_ - min) / (max - min));
     }
 }
