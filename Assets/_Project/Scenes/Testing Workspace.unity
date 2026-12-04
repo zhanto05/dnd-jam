@@ -1298,8 +1298,8 @@ PrefabInstance:
       value: Game Controller
       objectReference: {fileID: 0}
     - target: {fileID: 6341692753431714915, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
-      propertyPath: animSpeed
-      value: 0.125
+      propertyPath: uiData.startTextTime
+      value: 3.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
