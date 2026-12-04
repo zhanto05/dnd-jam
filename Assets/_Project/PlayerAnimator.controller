@@ -46,7 +46,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 220a5ae6ebe1bcc4e8a9e516586c1d04, type: 2}
+  m_Motion: {fileID: 7400000, guid: 6643eeb7a2d163b49961bf1ce2ccd878, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -459,7 +459,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 220a5ae6ebe1bcc4e8a9e516586c1d04, type: 2}
+  m_Motion: {fileID: 7400000, guid: 6643eeb7a2d163b49961bf1ce2ccd878, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -626,10 +626,10 @@ BlendTree:
   m_Name: Blend Tree
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 220a5ae6ebe1bcc4e8a9e516586c1d04, type: 2}
+    m_Motion: {fileID: 7400000, guid: 6643eeb7a2d163b49961bf1ce2ccd878, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
-    m_TimeScale: 1
+    m_TimeScale: 0.2
     m_CycleOffset: 0
     m_DirectBlendParameter: Speed
     m_Mirror: 0
@@ -690,7 +690,7 @@ BlendTree:
   m_Name: Blend Tree
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 220a5ae6ebe1bcc4e8a9e516586c1d04, type: 2}
+    m_Motion: {fileID: 7400000, guid: 6643eeb7a2d163b49961bf1ce2ccd878, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -698,7 +698,7 @@ BlendTree:
     m_DirectBlendParameter: Speed
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 387b8335e0930ec43b4a079ebb74a08d, type: 2}
+    m_Motion: {fileID: 7400000, guid: 38c46ace66d8763499e7b8f2fe1584d6, type: 2}
     m_Threshold: 2
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -706,7 +706,7 @@ BlendTree:
     m_DirectBlendParameter: Speed
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 387b8335e0930ec43b4a079ebb74a08d, type: 2}
+    m_Motion: {fileID: 7400000, guid: 38c46ace66d8763499e7b8f2fe1584d6, type: 2}
     m_Threshold: 6
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
