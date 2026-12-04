@@ -59,7 +59,7 @@ public class PauseController : MonoBehaviour
 
     float t;
     float animDuration = 1f;
-    float animSpeed = 3f;
+    float animSpeed = 5f;
     bool pausePressedPrev;
     bool pausePressed;
     // Update is called once per frame
@@ -68,6 +68,10 @@ public class PauseController : MonoBehaviour
         pausePressedPrev = pausePressed;
         pausePressed = input_.actions.FindAction("Pause").IsPressed();
         bool pauseDown = pausePressed && !pausePressedPrev;
+        if (pauseDown)
+        {
+            print("pause down");
+        }
         if (pauseDown)
         {
             TogglePause();
