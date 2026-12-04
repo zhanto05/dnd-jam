@@ -12,10 +12,15 @@ public class BaseEnemyController : MonoBehaviour
     [Header("Monster Type")]
     public MonsterType type;
     public MonsterDialogueData dialogueData;
+
     [SerializeField]
     protected ParticleSystem charmIndicator;
     [SerializeField]
     protected ParticleSystem pairIndicator;
+    [SerializeField]
+    GameObject charmWings;
+    [SerializeField]
+    GameObject charmEyes;
 
     [Header("Physics Stats")]
     [SerializeField]
@@ -32,20 +37,34 @@ public class BaseEnemyController : MonoBehaviour
     float terminalVelocity;
 
 
-    protected void SetCharmIndicator(bool state)
+    protected void SetCharmIndicator(bool state, bool wings)
     {
+        SetCharmWings(state && wings);
+        SetCharmEyes(state && wings);
         if (state && charmIndicator.isStopped)
         {
             charmIndicator.Play();
-            print("trying to start charm indicator!");
         }
         else if (charmIndicator.isPlaying)
         {
             charmIndicator.Stop();
         }
     }
+    protected void SetCharmIndicator(bool state)
+    {
+        SetCharmIndicator(state, false);
+    }
+    protected void SetCharmWings(bool state)
+    {
+        charmWings.SetActive(state);
+    }
+    protected void SetCharmEyes(bool state)
+    {
+        charmEyes.SetActive(state);
+    }
     protected void SetPairIndicator(bool state)
     {
+        SetCharmEyes(state);
         if (state && pairIndicator.isStopped)
         {
             pairIndicator.Play();

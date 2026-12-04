@@ -41,7 +41,8 @@ public class TestMonsterController : BaseEnemyController
                         phase++;
                         yVel = 0f;
                         vel = Vector3.zero;
-                        parent.SetCharmIndicator(true);
+                        parent.SetCharmIndicator(true, true);
+                        parent.SetCharmEyes(true);
                     }
                     break;
                 case 1:
@@ -178,6 +179,8 @@ public class TestMonsterController : BaseEnemyController
                         phase++;
                         yVel = 0f;
                         vel = Vector3.zero;
+                        parent.SetCharmIndicator(true, true);
+                        parent.SetCharmEyes(true);
                     }
                     break;
                 case 1:
@@ -243,10 +246,13 @@ public class TestMonsterController : BaseEnemyController
             base.Finish(); parent.isPaired = true;
             other.isPaired = true; parent.SetCharmIndicator(false);
             parent.SetPairIndicator(true);
+            parent.SetCharmEyes(true);
         }
 
         void AnchorBehavior()
         {
+            parent.SetCharmIndicator(false);
+            parent.SetCharmEyes(true);
             parent.velocity = Vector3.zero;
         }
 
@@ -269,6 +275,11 @@ public class TestMonsterController : BaseEnemyController
             timer = 0f;
             phase = 0;
             parent.velocity = Vector3.zero;
+            parent.SetCharmIndicator(false);
+            if (parent.isPaired)
+            {
+                parent.SetCharmEyes(true);
+            }
             once = false;
         }
         public override void Execute()
