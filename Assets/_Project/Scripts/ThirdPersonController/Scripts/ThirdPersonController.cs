@@ -2,6 +2,7 @@
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
+using Unity.Cinemachine;
 
 /* Note: animations are called via the controller for both the character and capsule using animator null checks
  */
@@ -59,7 +60,12 @@ namespace StarterAssets
         [Tooltip("What layers the character uses as ground")]
         public LayerMask GroundLayers;
 
+
+
         [Header("Cinemachine")]
+        [SerializeField]
+        CinemachineCamera cinemachineCamera;
+
         [Tooltip("The follow target set in the Cinemachine Virtual Camera that the camera will follow")]
         public GameObject CinemachineCameraTarget;
 
@@ -74,6 +80,13 @@ namespace StarterAssets
 
         [Tooltip("For locking the camera position on all axis")]
         public bool LockCameraPosition = false;
+        [SerializeField]
+        float cinemachineWalkLean;
+        [SerializeField]
+        float cinemachineAimFOV;
+        float cinemachineInitFOV;
+        float cinemachineDutch;
+        float cinemachineFOV;
 
         // cinemachine
         private float _cinemachineTargetYaw;
@@ -143,6 +156,10 @@ namespace StarterAssets
         GameObject attackPrefab;
         [SerializeField]
         GameObject shotFx;
+        [SerializeField]
+        float shootingLookMult;
+        float lookMult;
+
 
         Vector3 shotPoint1, shotPoint2;
         Vector3 gizmosAimOrigin, gizmosAimPoint;
@@ -168,7 +185,8 @@ namespace StarterAssets
 #else
 			Debug.LogError( "Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
 #endif
-
+            cinemachineInitFOV = cinemachineCamera.Lens.FieldOfView;
+            cinemachineFOV = cinemachineInitFOV;
             AssignAnimationIDs();
 
             // reset our timeouts on start
@@ -229,10 +247,14 @@ namespace StarterAssets
             {
                 //Don't multiply mouse input by Time.deltaTime;
                 float deltaTimeMultiplier = _input.lookFromTouch ? Time.deltaTime : 1.0f;
+                deltaTimeMultiplier *= lookMult;
 
                 _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier;
                 _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier;
             }
+
+            cinemachineDutch = Mathf.Clamp(cinemachineDutch, -cinemachineWalkLean, cinemachineWalkLean);
+            cinemachineFOV = Mathf.Clamp(cinemachineFOV, cinemachineAimFOV, cinemachineInitFOV);
 
             // clamp our rotations so our values are limited 360 degrees
             _cinemachineTargetYaw = ClampAngle(_cinemachineTargetYaw, float.MinValue, float.MaxValue);
@@ -241,6 +263,9 @@ namespace StarterAssets
             // Cinemachine will follow this target
             CinemachineCameraTarget.transform.rotation = Quaternion.Euler(_cinemachineTargetPitch + CameraAngleOverride,
                 _cinemachineTargetYaw, 0.0f);
+
+            cinemachineCamera.Lens.FieldOfView = cinemachineFOV;
+            cinemachineCamera.Lens.Dutch = cinemachineDutch;
         }
 
         private void Move()
@@ -252,7 +277,11 @@ namespace StarterAssets
 
             // note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
             // if there is no input, set the target speed to 0
-            if (_input.move == Vector2.zero || isAttacking) targetSpeed = 0.0f;
+            float lean = -_input.move.x * cinemachineWalkLean;
+            if (_input.move == Vector2.zero || isAttacking) { 
+                targetSpeed = 0.0f; lean = 0f;
+            }
+            cinemachineDutch = Mathf.Lerp(cinemachineDutch, lean, Time.deltaTime * 5f);
 
             // a reference to the players current horizontal velocity
             float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
@@ -434,10 +463,15 @@ namespace StarterAssets
             }
             if (!isAttacking)
             {
+                cinemachineFOV = Mathf.Lerp(cinemachineFOV, cinemachineInitFOV, Time.deltaTime * 6f);
+                lookMult = Mathf.Lerp(lookMult, 1f, Time.deltaTime * 6f);
                 return;
             }
+            cinemachineFOV = Mathf.Lerp(cinemachineFOV, cinemachineAimFOV, Time.deltaTime * 4f);
+            lookMult = Mathf.Lerp(lookMult, shootingLookMult, Time.deltaTime * 4f);
             if (attackTimer < attackDuration)
             {
+                
                 attackTimer += Time.deltaTime;
                 if (!attackDone && attackTimer > attackTime)
                 {

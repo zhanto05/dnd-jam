@@ -1151,14 +1151,17 @@ MonoBehaviour:
   GroundLayers:
     serializedVersion: 2
     m_Bits: 128
+  cinemachineCamera: {fileID: 0}
   CinemachineCameraTarget: {fileID: 8338988566280778634}
   TopClamp: 20
   BottomClamp: -30
   CameraAngleOverride: 0
   LockCameraPosition: 0
+  cinemachineWalkLean: 2
+  cinemachineAimFOV: 30
   _animatorObject: {fileID: 7477356532788716894}
   planeGraphic: {fileID: 7794504014220269489}
-  attackOriginOffset: {x: -0.7, y: 0.1, z: -0.25}
+  attackOriginOffset: {x: -0.7, y: 0.16, z: -0.25}
   attackRange: 64
   attackDuration: 0.5
   attackTime: 0.1
@@ -1169,6 +1172,7 @@ MonoBehaviour:
     m_Bits: 192
   attackPrefab: {fileID: 7097869940149670596, guid: 78f5c0f97f92e654c86aab2fd62e1891, type: 3}
   shotFx: {fileID: 3367170452833401287, guid: 87f57e8cc3e7fe349b937994b05ca72e, type: 3}
+  shootingLookMult: 0.4
   startDialogueRange: 4
   crosshair: {fileID: 0}
 --- !u!114 &5885216827943657505

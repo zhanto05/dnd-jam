@@ -81,7 +81,11 @@ public class DialogueUIController : MonoBehaviour
 
     [Header("Portraits")]
     [SerializeField]
+    RectTransform portraitLeftRect;
+    [SerializeField]
     Image portraitLeft;
+    [SerializeField]
+    RectTransform portraitRightRect;
     [SerializeField]
     Image portraitRight;
     [SerializeField]
@@ -111,7 +115,8 @@ public class DialogueUIController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        t = 0f;
+        UpdateUI();
     }
 
     float timeoutTimer;
@@ -159,12 +164,28 @@ public class DialogueUIController : MonoBehaviour
                     }
                     break;
             }
+            UpdateUI();
         }
         else
         {
-            t = 0f;
+            
+                t = 0f;
+                UpdateUI();
+            
         }
 
+
+
+        if (isInTimeout())
+        {
+            timeoutTimer -= Time.unscaledDeltaTime;
+        }
+
+        activePrev = active;
+    }
+
+    public void UpdateUI()
+    {
         float tFlash = scaledT(t, uiData.flashTime);
         float tTransition = scaledT(t, uiData.transitionTime);
         float tPortraitLeftSlide = scaledT(t, uiData.portraitLeftSlideTime);
@@ -182,18 +203,11 @@ public class DialogueUIController : MonoBehaviour
         {
             bgImageOthers[i].enabled = bgEnable;
         }
-        ModifyRectTransform(portraitLeft.rectTransform, uiData.portraitLeftHidden, uiData.portraitLeftRevealed, easeOutPow(tPortraitLeftSlide, 4f));
-        ModifyRectTransform(portraitRight.rectTransform, uiData.portraitRightHidden, uiData.portraitRightRevealed, easeOutPow(tPortraitRightSlide, 4f));
+        ModifyRectTransform(portraitLeftRect, uiData.portraitLeftHidden, uiData.portraitLeftRevealed, easeOutPow(tPortraitLeftSlide, 3f));
+        ModifyRectTransform(portraitRightRect, uiData.portraitRightHidden, uiData.portraitRightRevealed, easeOutPow(tPortraitRightSlide, 3f));
         ModifyRectTransform(loveBarRect, uiData.loveBarHidden, uiData.loveBarRevealed, easeOutPow(tLoveBarSlide, 4f));
         ModifyRectTransform(cheerImage.rectTransform, uiData.cheerPortraitHidden, uiData.cheerPortraitRevealed, tCheerPortraitSlide);
-
-
-        if (isInTimeout())
-        {
-            timeoutTimer -= Time.unscaledDeltaTime;
-        }
-
-        activePrev = active;
+        cheerImage.rectTransform.eulerAngles = Vector3.forward * (7.5f + Mathf.Sign(Mathf.Sin(Time.unscaledTime * 5f)) * 7.5f);
     }
 
     public bool isInTimeout()

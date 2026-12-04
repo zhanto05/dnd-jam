@@ -672,6 +672,10 @@ PrefabInstance:
       propertyPath: _animatorObject
       value: 
       objectReference: {fileID: 6345659557181154251}
+    - target: {fileID: 4416926081852918490, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      propertyPath: cinemachineCamera
+      value: 
+      objectReference: {fileID: 8891919867264109956}
     - target: {fileID: 6319070009173392524, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -1148,3 +1152,14 @@ MonoBehaviour:
   Offset: {x: 0.23, y: 0.04, z: 1.08}
   ApplyAfter: 1
   PreserveComposition: 0
+--- !u!114 &8891919867264109956 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 902163645516000884, guid: a1a802ecaf6775746bb2a929fb554ad8, type: 3}
+  m_PrefabInstance: {fileID: 8638839822435525616}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7736679190994169207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
