@@ -1232,6 +1232,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4492740232469894832, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5467420879598662106, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_Name
       value: Game Controller
