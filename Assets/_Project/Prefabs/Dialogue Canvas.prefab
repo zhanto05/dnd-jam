@@ -141,7 +141,7 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0.681672
       - serializedVersion: 3
-        time: 0.025
+        time: 0.01
         value: 1
         inSlope: 0.0056344504
         outSlope: 0.0056344504
@@ -172,35 +172,35 @@ MonoBehaviour:
       m_RotationOrder: 4
     flashGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 0}
-      key1: {r: 1, g: 0.20943397, b: 0.40549427, a: 1}
-      key2: {r: 1, g: 0.20784315, b: 0.4039216, a: 0}
-      key3: {r: 0, g: 0, b: 0, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0, g: 0, b: 0, a: 0}
-      key6: {r: 0, g: 0, b: 0, a: 0}
+      key0: {r: 1, g: 0.20784314, b: 0.40392157, a: 0}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 1, g: 1, b: 1, a: 0}
+      key3: {r: 1, g: 0.20784314, b: 0.40392157, a: 1}
+      key4: {r: 1, g: 0.20784314, b: 0.40392157, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 1}
+      key6: {r: 0, g: 0, b: 0, a: 1}
       key7: {r: 0, g: 0, b: 0, a: 0}
-      ctime0: 0
-      ctime1: 32768
-      ctime2: 65535
-      ctime3: 0
-      ctime4: 0
+      ctime0: 19661
+      ctime1: 22282
+      ctime2: 26214
+      ctime3: 32768
+      ctime4: 65535
       ctime5: 0
       ctime6: 0
       ctime7: 0
       atime0: 0
-      atime1: 32768
-      atime2: 0
-      atime3: 0
-      atime4: 0
-      atime5: 0
-      atime6: 0
-      atime7: 0
+      atime1: 5243
+      atime2: 10486
+      atime3: 15728
+      atime4: 20971
+      atime5: 26214
+      atime6: 64880
+      atime7: 65535
       m_Mode: 0
       m_ColorSpace: 0
-      m_NumColorKeys: 3
-      m_NumAlphaKeys: 2
-    transitionTime: {x: 2, y: 0.25}
+      m_NumColorKeys: 5
+      m_NumAlphaKeys: 8
+    transitionTime: {x: 2, y: 0.5}
     transitionInitial:
       serializedVersion: 2
       x: 0
@@ -214,20 +214,20 @@ MonoBehaviour:
       width: 19200
       height: 10800
     backgroundEnableTime: 2
-    portraitLeftSlideTime: {x: 2.25, y: 1.25}
+    portraitLeftSlideTime: {x: 1.5, y: 1.5}
     portraitLeftHidden:
       serializedVersion: 2
       x: 2400
-      y: 512
+      y: 384
       width: 480
       height: 640
     portraitLeftRevealed:
       serializedVersion: 2
-      x: 543
-      y: 512
+      x: 584
+      y: 384
       width: 480
       height: 640
-    portraitRightSlideTime: {x: 2.25, y: 1.25}
+    portraitRightSlideTime: {x: 1.5, y: 1.5}
     portraitRightHidden:
       serializedVersion: 2
       x: -2400
@@ -236,15 +236,15 @@ MonoBehaviour:
       height: 640
     portraitRightRevealed:
       serializedVersion: 2
-      x: -515
+      x: -420
       y: 618
       width: 480
       height: 640
-    loveBarSlideTime: {x: 2.5, y: 1}
+    loveBarSlideTime: {x: 3, y: 1}
     loveBarHidden:
       serializedVersion: 2
-      x: 800
-      y: -140
+      x: -444
+      y: 200
       width: 580
       height: 78
     loveBarRevealed:
@@ -253,7 +253,7 @@ MonoBehaviour:
       y: -140
       width: 580
       height: 78
-    cheerPortraitSlideTime: {x: 3.5, y: 0.4}
+    cheerPortraitSlideTime: {x: 3, y: 0.4}
     cheerPortraitHidden:
       serializedVersion: 2
       x: -180
@@ -268,12 +268,16 @@ MonoBehaviour:
       height: 390
     totalDuration: 10
     animSpeed: 1
-    startTextTime: 4
+    startTextTime: 3.4
   parentGroup: {fileID: 3140802426501556038}
   flashImage: {fileID: 1639512068217783722}
   transitionImage: {fileID: 4417811921846768909}
   bgImage: {fileID: 870436720086262837}
-  bgOverlayImage: {fileID: 7007433232484827725}
+  bgImageOthers:
+  - {fileID: 6338627278753521042}
+  - {fileID: 5007263275268846081}
+  - {fileID: 637973189164427597}
+  - {fileID: 7007433232484827725}
   portraitLeft: {fileID: 1653916221008463364}
   portraitRight: {fileID: 1071196013314195815}
   test: 0
@@ -471,7 +475,6 @@ RectTransform:
   - {fileID: 5309190839716349065}
   - {fileID: 5976072179132277203}
   - {fileID: 5852645441556942892}
-  - {fileID: 5041228225916012359}
   - {fileID: 8742917715995996050}
   m_Father: {fileID: 1907035350933511137}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -832,6 +835,7 @@ RectTransform:
   m_Children:
   - {fileID: 1156335108532258640}
   - {fileID: 1907035350933511137}
+  - {fileID: 5041228225916012359}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1081,14 +1085,14 @@ RectTransform:
   m_GameObject: {fileID: 4765135760523239592}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7633128049113330182}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 543, y: 512}
+  m_AnchoredPosition: {x: 584, y: 384}
   m_SizeDelta: {x: 480, y: 640}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &424956434851706196
@@ -1356,14 +1360,14 @@ RectTransform:
   m_GameObject: {fileID: 7045855458265305548}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7633128049113330182}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -515, y: 618}
+  m_AnchoredPosition: {x: -420, y: 618}
   m_SizeDelta: {x: 480, y: 640}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6093371425693684392
@@ -1434,7 +1438,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7633128049113330182}
+  m_Father: {fileID: 46890204737922976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}

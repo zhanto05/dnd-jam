@@ -77,7 +77,7 @@ public class DialogueUIController : MonoBehaviour
     [SerializeField]
     Image bgImage;
     [SerializeField]
-    Image bgOverlayImage;
+    Image[] bgImageOthers;
 
     [Header("Portraits")]
     [SerializeField]
@@ -174,10 +174,14 @@ public class DialogueUIController : MonoBehaviour
 
 
         parentGroup.alpha = t;
-        flashImage.color = uiData.flashGradient.Evaluate(uiData.flashCurve.Evaluate(tFlash));
+        flashImage.color = uiData.flashGradient.Evaluate(tFlash);
         ModifyRectTransform(transitionImage.rectTransform, uiData.transitionInitial, uiData.transitionFinal, tTransition);
-        bgImage.enabled = t > uiData.backgroundEnableTime;
-        bgOverlayImage.enabled = t > uiData.backgroundEnableTime;
+        bool bgEnable = t > uiData.backgroundEnableTime;
+        bgImage.enabled = bgEnable;
+        for (int i = 0; i < bgImageOthers.Length; i++)
+        {
+            bgImageOthers[i].enabled = bgEnable;
+        }
         ModifyRectTransform(portraitLeft.rectTransform, uiData.portraitLeftHidden, uiData.portraitLeftRevealed, easeOutPow(tPortraitLeftSlide, 4f));
         ModifyRectTransform(portraitRight.rectTransform, uiData.portraitRightHidden, uiData.portraitRightRevealed, easeOutPow(tPortraitRightSlide, 4f));
         ModifyRectTransform(loveBarRect, uiData.loveBarHidden, uiData.loveBarRevealed, easeOutPow(tLoveBarSlide, 4f));
