@@ -1,8 +1,13 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PauseController : MonoBehaviour
 {
     public static PauseController instance;
+    [SerializeField]
+    CanvasGroup pauseCanvas;
+    [SerializeField]
+    PlayerInput input_;
 
     private void Awake()
     {
@@ -52,10 +57,22 @@ public class PauseController : MonoBehaviour
         GameControllerScript.instance.gameUIController.SetState(!state);
     }
 
+    float t;
+    float animDuration = 1f;
+    float animSpeed = 3f;
+    bool pausePressedPrev;
+    bool pausePressed;
     // Update is called once per frame
     void Update()
     {
-        if(isPaused())
+        pausePressedPrev = pausePressed;
+        pausePressed = input_.actions.FindAction("Pause").IsPressed();
+        bool pauseDown = pausePressed && !pausePressedPrev;
+        if (pauseDown)
+        {
+            TogglePause();
+        }
+        if (isPaused())
         {
             Time.timeScale = 0f;
         }
@@ -63,5 +80,14 @@ public class PauseController : MonoBehaviour
         {
             Time.timeScale = 1f;
         }
+        if (gamePause)
+        {
+            t = Mathf.Clamp(t + Time.unscaledDeltaTime * animSpeed, 0f, animDuration);
+        }
+        else
+        {
+            t = Mathf.Clamp(t - Time.unscaledDeltaTime * animSpeed, 0f, animDuration);
+        }
+        pauseCanvas.alpha = Mathf.Clamp01(t / animDuration);
     }
 }
