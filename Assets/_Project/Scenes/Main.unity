@@ -3364,7 +3364,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2544206657810495228, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_SortingLayer
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2544206657810495228, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_SortingOrder
@@ -8517,6 +8517,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1725993038}
+    - target: {fileID: 7242082297589921245, guid: 209db33a85c0bc44e9c42387208e5b74, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7283363010942323907, guid: 209db33a85c0bc44e9c42387208e5b74, type: 3}
       propertyPath: m_Mesh
       value: 

@@ -1116,6 +1116,9 @@ MonoBehaviour:
   - {fileID: 7311297309505235104}
   - {fileID: 313639664756244504}
   - {fileID: 2324357729423133857}
+  selectedAbilityIconIndex: 2
+  upArrow: {fileID: 4594039377875917861}
+  downArrow: {fileID: 6135628069210526773}
 --- !u!1 &5833300922656009841
 GameObject:
   m_ObjectHideFlags: 0

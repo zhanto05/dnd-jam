@@ -231,6 +231,11 @@ public class DialogueUIController : MonoBehaviour
         activePrev = active;
     }
 
+    public void OnSuccess()
+    {
+
+    }
+
     public void UpdateUI()
     {
         float tFlash = scaledT(t, uiData.flashTime);

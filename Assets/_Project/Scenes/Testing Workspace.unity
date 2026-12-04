@@ -1298,21 +1298,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4841330154855054967, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
-      propertyPath: abilityList.Array.size
-      value: 3
+      propertyPath: scrollBufferWindow
+      value: 0.1
       objectReference: {fileID: 0}
-    - target: {fileID: 4841330154855054967, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
-      propertyPath: 'abilityList.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 76c5ae1e11c925d49a0e99c075d5bb7c, type: 2}
-    - target: {fileID: 4841330154855054967, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
-      propertyPath: 'abilityList.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 76c5ae1e11c925d49a0e99c075d5bb7c, type: 2}
-    - target: {fileID: 4841330154855054967, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
-      propertyPath: 'abilityList.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 76c5ae1e11c925d49a0e99c075d5bb7c, type: 2}
     - target: {fileID: 5467420879598662106, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_Name
       value: Game Controller

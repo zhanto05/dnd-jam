@@ -278,8 +278,12 @@ namespace StarterAssets
             // note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
             // if there is no input, set the target speed to 0
             float lean = -_input.move.x * cinemachineWalkLean;
-            if (_input.move == Vector2.zero || isAttacking) { 
+            if (_input.move == Vector2.zero) { 
                 targetSpeed = 0.0f; lean = 0f;
+            }
+            if (isAttacking)
+            {
+                targetSpeed *= 0.25f;
             }
             cinemachineDutch = Mathf.Lerp(cinemachineDutch, lean, Time.deltaTime * 5f);
 
