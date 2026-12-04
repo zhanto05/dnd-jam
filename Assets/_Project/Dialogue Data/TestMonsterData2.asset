@@ -15,7 +15,8 @@ MonoBehaviour:
   type: 3
   temper: 0
   speciesName: Golem
-  dialoguePortrait: {fileID: 21300000, guid: 68343fca2b9f8034fa430ce3496dcf6c, type: 3}
+  dialogueFrontPortrait: {fileID: -272351193, guid: 6e7d3e0f04a9c504d82a65219431e078, type: 3}
+  dialogueBackPortrait: {fileID: 797801224, guid: ea335bb858225504ba332d40c6a83ba1, type: 3}
   dialogueDataTest:
     dialogue:
     - phrase: PUT QUESTION 1 HERE

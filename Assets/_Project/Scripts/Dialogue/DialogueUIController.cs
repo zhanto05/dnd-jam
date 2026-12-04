@@ -59,8 +59,8 @@ public class DialogueUIController : MonoBehaviour
     bool opened;
     public void BeginDialogue(MonsterDialogueData monster1, MonsterDialogueData monster2)
     {
-        portraitLeft.sprite = monster1.dialoguePortrait;
-        portraitRight.sprite = monster2.dialoguePortrait;
+        portraitLeft.sprite = monster1.dialogueBackPortrait;
+        portraitRight.sprite = monster2.dialogueFrontPortrait;
 
         dialogueText = monster1.dialogueOpener;
         t = 0f;

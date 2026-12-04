@@ -15,7 +15,8 @@ MonoBehaviour:
   type: 1
   temper: 0
   speciesName: Slime
-  dialoguePortrait: {fileID: 21300000, guid: 9c87432160c2e03448ba351c204b652f, type: 3}
+  dialogueFrontPortrait: {fileID: 2947700430309194720, guid: 1948cb5fde786cf4c8940ed900119429, type: 3}
+  dialogueBackPortrait: {fileID: -4198333785000026376, guid: 54afa4b07e91f1d43bc4bb39bae689a1, type: 3}
   dialogueDataTest:
     dialogue:
     - phrase: PUT QUESTION 1 HERE

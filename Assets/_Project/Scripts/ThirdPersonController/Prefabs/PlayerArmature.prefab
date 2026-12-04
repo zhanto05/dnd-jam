@@ -1158,7 +1158,7 @@ MonoBehaviour:
   LockCameraPosition: 0
   _animatorObject: {fileID: 7477356532788716894}
   planeGraphic: {fileID: 7794504014220269489}
-  attackOriginOffset: {x: -0.5, y: 0.25, z: -1}
+  attackOriginOffset: {x: -0.7, y: 0.1, z: -0.25}
   attackRange: 64
   attackDuration: 0.5
   attackTime: 0.1
@@ -1168,7 +1168,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   attackPrefab: {fileID: 7097869940149670596, guid: 78f5c0f97f92e654c86aab2fd62e1891, type: 3}
-  startDialogueRange: 6
+  shotFx: {fileID: 3367170452833401287, guid: 87f57e8cc3e7fe349b937994b05ca72e, type: 3}
+  startDialogueRange: 4
   crosshair: {fileID: 0}
 --- !u!114 &5885216827943657505
 MonoBehaviour:

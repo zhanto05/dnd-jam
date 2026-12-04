@@ -9,7 +9,8 @@ public class MonsterDialogueData : ScriptableObject
     public enum Temper { Angry, Pickme, Sad};
     public Temper temper;
     public string speciesName;
-    public Sprite dialoguePortrait;
+    public Sprite dialogueFrontPortrait;
+    public Sprite dialogueBackPortrait;
 
     public DialogueData dialogueDataTest;
 
