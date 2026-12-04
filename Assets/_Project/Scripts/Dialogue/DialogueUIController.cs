@@ -124,18 +124,60 @@ public class DialogueUIController : MonoBehaviour
     public enum DialogueState { Standby, Printing, Await, Response, Finish};
 
     bool opened;
+
+    MonsterDialogueData monsterAsker, monsterReplier;
+    MonsterDialogueData.DialogueData dialogueData;
+    MonsterDialogueData.DialogueOption currentDialogueOption, nextDialogueOption;
     public void BeginDialogue(MonsterDialogueData monster1, MonsterDialogueData monster2)
     {
         portraitLeft.sprite = monster1.dialogueBackPortrait;
+        monsterReplier = monster1;
         portraitRight.sprite = monster2.dialogueFrontPortrait;
-
-        dialogueText = monster1.dialogueOpener;
+        monsterAsker = monster2;
+        dialogueData = monster2.dialogueDataTest;
+        currentDialogueOption = null;
+        nextDialogueOption = null;
         t = 0f;
+        dialogueIndex = 0;
         textControl.visibleCharacters = 0;
         active = true;
         opened = false;
+        RollDialogue();
+        dialogueText = monster2.dialogueOpener;
         dialogState = DialogueState.Standby;
     }
+
+    public void RollDialogue()
+    {
+        if(dialogueData == null)
+        {
+            return;
+        }
+        if(currentDialogueOption == null)
+        {
+            nextDialogueOption = dialogueData.dialogue[Random.Range(0, dialogueData.dialogue.Count)];
+        }
+        else
+        {
+            while(nextDialogueOption == null || nextDialogueOption == currentDialogueOption)
+            {
+                nextDialogueOption = dialogueData.dialogue[Random.Range(0, dialogueData.dialogue.Count)];
+            }
+        }
+    }
+
+    int dialogueIndex;
+    void AdvanceDialogue()
+    {
+        if (nextDialogueOption != null)
+        {
+            currentDialogueOption = nextDialogueOption;
+            RollDialogue();
+            StartDialogue(currentDialogueOption.phrase);
+            dialogueIndex++;
+        }
+    }
+
     public void ExitDialogue()
     {
         active = false;
@@ -149,7 +191,7 @@ public class DialogueUIController : MonoBehaviour
             switch (dialogState)
             {
                 case DialogueState.Standby:
-                    if(t > uiData.startTextTime)
+                    if (t > uiData.startTextTime)
                     {
                         StartDialogue();
                     }
@@ -159,8 +201,15 @@ public class DialogueUIController : MonoBehaviour
                 case DialogueState.Await:
                     if (_playerInput.actions.FindAction("attack").IsPressed())
                     {
-                        GameControllerScript.instance.ExitDialogueScreen();
-                        timeoutTimer = 2f;
+                        if (dialogueIndex >= 2)
+                        {
+                            GameControllerScript.instance.ExitDialogueScreen();
+                            timeoutTimer = 2f;
+                        }
+                        else
+                        {
+                            AdvanceDialogue();
+                        }
                     }
                     break;
             }
@@ -168,10 +217,8 @@ public class DialogueUIController : MonoBehaviour
         }
         else
         {
-            
-                t = 0f;
-                UpdateUI();
-            
+            t = 0f;
+            UpdateUI();
         }
 
 
@@ -232,7 +279,18 @@ public class DialogueUIController : MonoBehaviour
 
     public void StartDialogue()
     {
-        if(currentPrint != null)
+        if (currentPrint != null)
+        {
+            StopCoroutine(currentPrint);
+        }
+        currentPrint = PrintText();
+        StartCoroutine(currentPrint);
+        dialogState = DialogueState.Printing;
+    }
+    public void StartDialogue(string newText)
+    {
+        dialogueText = newText;
+        if (currentPrint != null)
         {
             StopCoroutine(currentPrint);
         }

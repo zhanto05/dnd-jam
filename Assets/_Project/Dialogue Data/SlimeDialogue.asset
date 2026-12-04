@@ -39,7 +39,7 @@ MonoBehaviour:
       rightAnswer: RIGHT ANSWER TO QUESTION 5
       wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 5
       wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 5
-  dialogueOpener: placeholder opener
+  dialogueOpener: ME EAT YOU WHOLE.
   toJson: "{\n    \"dialogue\": [\n        {\n            \"phrase\": \"PUT QUESTION 1 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 1\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 1\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 1\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 2 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 2\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 2\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 2\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 3 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 3\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 3\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 3\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 4 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 4\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 4\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 4\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 5 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 5\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 5\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 5\"\n        }\n    ]\n}"
   doLoadDromJson: 0
   fromJson: 

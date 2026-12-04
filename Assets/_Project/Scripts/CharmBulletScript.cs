@@ -13,18 +13,25 @@ public class CharmBulletScript : MonoBehaviour
     [SerializeField]
     int entityMask;
 
+    [SerializeField]
+    GameObject trailPrefab;
+    Transform trailInstance;
+    [SerializeField]
+    GameObject hitFx;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         rb.linearVelocity = transform.forward * speed;
-        Destroy(gameObject, lifetime);
+        trailInstance = Instantiate(trailPrefab, transform.position, Quaternion.identity).transform;
+        Invoke("Despawn", lifetime);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        trailInstance.position = transform.position;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -55,6 +62,15 @@ public class CharmBulletScript : MonoBehaviour
 
     void Despawn()
     {
+        ParticleSystem trailParticles = trailInstance.gameObject.GetComponent<ParticleSystem>();
+        if (trailParticles.isPlaying)
+        {
+            trailParticles.Stop();
+        }
+        if (hitFx != null)
+        {
+            Instantiate(hitFx, transform.position, Quaternion.identity);
+        }
         Destroy(gameObject);
     }
 }
