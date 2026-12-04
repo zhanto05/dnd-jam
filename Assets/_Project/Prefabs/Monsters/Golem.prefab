@@ -717,6 +717,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6366447410390314972, guid: 3b3c00771eef8d94da86b5c1254e5035, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: da3812870171f7f45a063e71dbf4f484, type: 2}
     - target: {fileID: 7181282806002330466, guid: 3b3c00771eef8d94da86b5c1254e5035, type: 3}
       propertyPath: m_SortingOrder
       value: 1
