@@ -16,6 +16,6 @@ MonoBehaviour:
   speciesName: Slime
   dialoguePortrait: {fileID: 21300000, guid: 9c87432160c2e03448ba351c204b652f, type: 3}
   dialogueOpener:
-  - This is test dialogue. <wavy>This is wavy dialogue.</wavy> <shaky>This is shaky dialogue.</shaky> This is dialogue...<delay amt=1.0> with delay!
+  - This is test dialogue. <wavy>This is wavy dialogue.</wavy> <shaky>This is shaky dialogue.</shaky> This is dialogue...<delay amt=0.5> with delay!
   dialogueResponse:
   - 
