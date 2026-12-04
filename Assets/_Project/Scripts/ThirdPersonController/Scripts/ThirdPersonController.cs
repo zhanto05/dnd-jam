@@ -400,9 +400,36 @@ namespace StarterAssets
             }
         }
 
+        [SerializeField]
+        float startDialogueRange;
+        [SerializeField]
+        CrosshairController crosshair;
         private void AttackUpdate()
         {
-            AimTest();
+            RaycastHit hit = AimTest();
+            if(hit.collider != null)
+            {
+                if (hit.collider.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemy))
+                {
+
+                    if (enemy.isPaired && hit.distance < startDialogueRange)
+                    {
+                        crosshair.SetCrosshairState(CrosshairController.CrosshairState.Talk);
+                    }
+                    else
+                    {
+                        crosshair.SetCrosshairState(CrosshairController.CrosshairState.Charm);
+                    }
+                }
+                else
+                {
+                    crosshair.SetCrosshairState(CrosshairController.CrosshairState.Normal);
+                }
+            }
+            else
+            {
+                crosshair.SetCrosshairState(CrosshairController.CrosshairState.Normal);
+            }
             if (!isAttacking)
             {
                 return;
@@ -437,16 +464,23 @@ namespace StarterAssets
             Instantiate(attackPrefab, AttackOrigin(), Quaternion.LookRotation(shotDir.normalized));
         }
 
-        void AimTest()
+        RaycastHit AimTest()
         {
             RaycastHit hit;
-            gizmosAimOrigin = AttackOrigin(); gizmosAimPoint = AttackOrigin() + _mainCamera.transform.forward.normalized * wtf * attackRange;
-            Vector3 shotDir = (gizmosAimPoint - gizmosAimPoint).normalized;
+            Vector3 aimOrigin = AttackOrigin(), aimPoint = AttackOrigin() + _mainCamera.transform.forward.normalized * wtf * attackRange;
+            Vector3 shotDir = (aimPoint - aimOrigin).normalized;
+            shotPoint1 = AttackOrigin(); shotPoint2 = shotPoint1 + shotDir * attackRange;
             if (Physics.Raycast(_mainCamera.transform.position, _mainCamera.transform.forward.normalized * wtf, out hit, attackRange, attackMask))
             {
                 shotDir = hit.point - AttackOrigin();
-                gizmosAimPoint = hit.point;
+                shotPoint2 = hit.point;
             }
+            RaycastHit hit2;
+            if (Physics.Raycast(AttackOrigin(), shotDir.normalized, out hit2, attackRange, attackMask))
+            {
+                
+            }
+            return hit2;
         }
 
         private Vector3 AttackOrigin()
@@ -456,16 +490,13 @@ namespace StarterAssets
 
         private bool TryStartDialogue()
         {
-            RaycastHit hit;
-            float range = 24f;
-            Vector3 aimOrigin = AttackOrigin(), aimPoint = AttackOrigin() + _mainCamera.transform.forward.normalized * wtf * range;
-            Vector3 shotDir = (aimPoint - aimOrigin).normalized;
-            shotPoint1 = AttackOrigin(); shotPoint2 = shotPoint1 + shotDir * range;
-            if (Physics.Raycast(_mainCamera.transform.position, _mainCamera.transform.forward.normalized * wtf, out hit, range, attackMask))
+            RaycastHit hit = AimTest();
+            if(hit.collider == null)
             {
-                shotDir = hit.point - AttackOrigin();
-                shotPoint2 = hit.point;
-                print(hit.collider.name);
+                return false;
+            }
+            if (hit.distance < startDialogueRange)
+            {
                 if(hit.collider.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemy))
                 {
                     if (enemy.isPaired)

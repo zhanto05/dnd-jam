@@ -20,7 +20,7 @@ public class GameControllerScript : MonoBehaviour
     public GameObject player;
     public List<BaseEnemyController> charmedEnemies = new List<BaseEnemyController>();
     public DialogueUIController dialogueUIController;
-
+    public InGameUIController gameUIController;
     public bool DetectPair(BaseEnemyController enemy)
     {
         foreach(BaseEnemyController e in charmedEnemies)

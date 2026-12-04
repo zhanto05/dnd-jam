@@ -21,19 +21,35 @@ public class PauseController : MonoBehaviour
         return dialoguePause || gamePause;
     }
 
+    public void TogglePause()
+    {
+        if (dialoguePause) {
+            return;
+        }
+        if (gamePause)
+        {
+            Unpause();
+            return;
+        }
+        Pause();
+    }
+
     public void Pause()
     {
         gamePause = true;
+        GameControllerScript.instance.gameUIController.SetState(false);
     }
 
     public void Unpause()
     {
         gamePause = false;
+        GameControllerScript.instance.gameUIController.SetState(true);
     }
 
     public void SetDialoguePause(bool state)
     {
         dialoguePause = state;
+        GameControllerScript.instance.gameUIController.SetState(!state);
     }
 
     // Update is called once per frame

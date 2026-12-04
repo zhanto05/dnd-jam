@@ -4,7 +4,7 @@ using System.Collections.Generic;
 public class MonsterAbiliityController : MonoBehaviour
 {
     [SerializeField]
-    List<MonsterAbiliityData> abilityList;
+    public List<MonsterAbiliityData> abilityList;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

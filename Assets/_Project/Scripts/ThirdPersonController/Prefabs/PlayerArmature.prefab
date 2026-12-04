@@ -1168,6 +1168,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   attackPrefab: {fileID: 7097869940149670596, guid: 78f5c0f97f92e654c86aab2fd62e1891, type: 3}
+  startDialogueRange: 6
+  crosshair: {fileID: 0}
 --- !u!114 &5885216827943657505
 MonoBehaviour:
   m_ObjectHideFlags: 0
