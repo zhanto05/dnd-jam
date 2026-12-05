@@ -68,7 +68,7 @@ public class GameControllerScript : MonoBehaviour
             {
                 e.OnPairTo(enemy);
                 enemy.OnPairedTo(e);
-                Invoke("LoadEnding()", 5f);
+                Invoke("LoadEnding", 5f);
                 return true;
             }
         }
