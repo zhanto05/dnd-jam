@@ -307,7 +307,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: 1948cb5fde786cf4c8940ed900119429, type: 3}
+      m_Icon: {fileID: 2800000, guid: 8447c8c6fee43b74888023c5e6976fe2, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0
