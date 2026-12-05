@@ -24,10 +24,10 @@ public class MonsterDialogueData : ScriptableObject
     public string speciesName;
     public Sprite dialogueFrontPortrait;
     public Sprite portraitEyesSprite;
-    public Vector3 portraitEyesOffset;
+    public Rect portraitEyesOffset;
 
     public Sprite portraitBlushSprite;
-    public Vector3 portraitBlushOffset;
+    public Rect portraitBlushOffset;
 
     public Sprite dialogueBackPortrait;
 

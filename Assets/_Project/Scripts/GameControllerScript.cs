@@ -23,6 +23,10 @@ public class GameControllerScript : MonoBehaviour
     {
         foreach(BaseEnemyController e in charmedEnemies)
         {
+            if(!e.enabled || !enemy.enabled)
+            {
+                continue;
+            }
             if(e == enemy || e.type != enemy.type)
             {
                 continue;

@@ -1524,6 +1524,30 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 96394905, guid: 2a99cf77f2adcb04db74caaf61077602, type: 3}
+    - target: {fileID: 540296862309566376, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1887056343, guid: b198b97c5a29d21459038dd7b10142a3, type: 3}
+    - target: {fileID: 1261540084862887926, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 2053445631, guid: b198b97c5a29d21459038dd7b10142a3, type: 3}
+    - target: {fileID: 1604253133722142043, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 380
+      objectReference: {fileID: 0}
+    - target: {fileID: 1604253133722142043, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 380
+      objectReference: {fileID: 0}
+    - target: {fileID: 1604253133722142043, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -50
+      objectReference: {fileID: 0}
+    - target: {fileID: 1604253133722142043, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 78
+      objectReference: {fileID: 0}
     - target: {fileID: 3568473497364596471, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1572,6 +1596,26 @@ PrefabInstance:
       propertyPath: crosshairNoItemSprite
       value: 
       objectReference: {fileID: -272351193, guid: 6e7d3e0f04a9c504d82a65219431e078, type: 3}
+    - target: {fileID: 4418010778711627462, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 220
+      objectReference: {fileID: 0}
+    - target: {fileID: 4418010778711627462, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -40
+      objectReference: {fileID: 0}
+    - target: {fileID: 4418010778711627462, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 108
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767172581426498542, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_Alpha
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5187664851238941211, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1635357213, guid: b198b97c5a29d21459038dd7b10142a3, type: 3}
     - target: {fileID: 5467420879598662106, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_Name
       value: Game Controller

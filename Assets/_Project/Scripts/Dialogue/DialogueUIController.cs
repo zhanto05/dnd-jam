@@ -263,7 +263,7 @@ public class DialogueUIController : MonoBehaviour
         if (monster2.portraitEyesSprite != null)
         {
             portraitRightEyes.sprite = monster2.portraitEyesSprite;
-            portraitRightEyes.rectTransform.anchoredPosition = monster2.portraitEyesOffset;
+            ModifyRectTransform(portraitRightEyes.rectTransform, portraitRightEyes.rectTransform.rect, monster2.portraitEyesOffset, 1f);
         }
         else
         {
@@ -274,7 +274,7 @@ public class DialogueUIController : MonoBehaviour
         if (monster2.portraitBlushSprite != null)
         {
             portraitRightBlush.sprite = monster2.portraitBlushSprite;
-            portraitRightBlush.rectTransform.anchoredPosition = monster2.portraitBlushOffset;
+            ModifyRectTransform(portraitRightBlush.rectTransform, portraitRightBlush.rectTransform.rect, monster2.portraitBlushOffset, 1f);
         }
         else
         {
