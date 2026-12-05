@@ -1350,6 +1350,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1577977432476825228, guid: 388f36c05b7299b43bd1a9397b593b62, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 8ec17590e9f09a24db9e6268dfbb3262, type: 2}
     - target: {fileID: 4698989309430124106, guid: 388f36c05b7299b43bd1a9397b593b62, type: 3}
       propertyPath: m_Name
       value: MImic
@@ -1513,6 +1517,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1577977432476825228, guid: d16999b9aedbf8447a96dc09493168b6, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9e9626ffa27d7f648a3dae3b9c2bf74a, type: 2}
     - target: {fileID: 4698989309430124106, guid: d16999b9aedbf8447a96dc09493168b6, type: 3}
       propertyPath: m_Name
       value: Golem
@@ -1905,7 +1913,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   graphic: {fileID: 0}
   controller: {fileID: 0}
-  type: 0
+  type: 5
   ability: {fileID: 0}
   abilityGranted: 0
   dialogueData: {fileID: 0}
@@ -2944,6 +2952,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1577977432476825228, guid: 388f36c05b7299b43bd1a9397b593b62, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 8ec17590e9f09a24db9e6268dfbb3262, type: 2}
     - target: {fileID: 4698989309430124106, guid: 388f36c05b7299b43bd1a9397b593b62, type: 3}
       propertyPath: m_Name
       value: MImic (3)
@@ -3334,6 +3346,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1577977432476825228, guid: d16999b9aedbf8447a96dc09493168b6, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: d67ece59c871f1940b551624c03351e0, type: 2}
     - target: {fileID: 4698989309430124106, guid: d16999b9aedbf8447a96dc09493168b6, type: 3}
       propertyPath: m_Name
       value: Golem (1)
@@ -3526,6 +3542,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1577977432476825228, guid: e74e15a66e852db4a8036cae835dd641, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: aad214a74a8883a4099b370a2cd536a0, type: 2}
     - target: {fileID: 4698989309430124106, guid: e74e15a66e852db4a8036cae835dd641, type: 3}
       propertyPath: m_Name
       value: Slime
@@ -4096,6 +4116,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1577977432476825228, guid: e74e15a66e852db4a8036cae835dd641, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3430e16a43ed45b4bbb9dd56d583d7db, type: 2}
     - target: {fileID: 4698989309430124106, guid: e74e15a66e852db4a8036cae835dd641, type: 3}
       propertyPath: m_Name
       value: Slime (3)
@@ -4207,6 +4231,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1577977432476825228, guid: 388f36c05b7299b43bd1a9397b593b62, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 65645f8e705e04649b759d97e1f68013, type: 2}
     - target: {fileID: 4698989309430124106, guid: 388f36c05b7299b43bd1a9397b593b62, type: 3}
       propertyPath: m_Name
       value: MImic (1)
@@ -4818,6 +4846,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1577977432476825228, guid: e74e15a66e852db4a8036cae835dd641, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: ddb9fe404e7ac52468715aa75dc00cb2, type: 2}
     - target: {fileID: 4698989309430124106, guid: e74e15a66e852db4a8036cae835dd641, type: 3}
       propertyPath: m_Name
       value: Slime (1)
@@ -5310,6 +5342,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1577977432476825228, guid: e74e15a66e852db4a8036cae835dd641, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: aad214a74a8883a4099b370a2cd536a0, type: 2}
     - target: {fileID: 4698989309430124106, guid: e74e15a66e852db4a8036cae835dd641, type: 3}
       propertyPath: m_Name
       value: Slime (2)
@@ -81793,6 +81829,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1577977432476825228, guid: 388f36c05b7299b43bd1a9397b593b62, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: abc1eb66b3581dd4abdcf96d187f5ac4, type: 2}
     - target: {fileID: 4698989309430124106, guid: 388f36c05b7299b43bd1a9397b593b62, type: 3}
       propertyPath: m_Name
       value: MImic (2)
