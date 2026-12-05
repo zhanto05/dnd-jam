@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Slime Power
   m_EditorClassIdentifier: top-assembly::MonsterAbiliityData
   abilityName: Toxic
-  abilityIcon: {fileID: -4558621180998824995, guid: e90b108baee6b8847ba486eccf37848e, type: 3}
+  abilityIcon: {fileID: -6994963800649475873, guid: 2a99cf77f2adcb04db74caaf61077602, type: 3}
   monsterType: 1
