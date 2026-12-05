@@ -1524,6 +1524,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 96394905, guid: 2a99cf77f2adcb04db74caaf61077602, type: 3}
+    - target: {fileID: 1275872439631723060, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
+      propertyPath: endingScene
+      value: Ending
+      objectReference: {fileID: 0}
     - target: {fileID: 3568473497364596471, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_Enabled
       value: 0

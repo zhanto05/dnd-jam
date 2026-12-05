@@ -3,6 +3,7 @@ using System;
 using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class GameControllerScript : MonoBehaviour
 {
@@ -21,6 +22,10 @@ public class GameControllerScript : MonoBehaviour
     public InGameUIController gameUIController;
     public bool DetectPair(BaseEnemyController enemy)
     {
+        if (DetectDragonKnightPair(enemy))
+        {
+            return false;
+        }
         foreach(BaseEnemyController e in charmedEnemies)
         {
             if(!e.enabled || !enemy.enabled)
@@ -36,6 +41,46 @@ public class GameControllerScript : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    public bool DetectDragonKnightPair(BaseEnemyController enemy)
+    {
+        BaseEnemyController.MonsterType targetType;
+        if(enemy.type == BaseEnemyController.MonsterType.Knight)
+        {
+            targetType = BaseEnemyController.MonsterType.Dragon;
+        }
+        else if(enemy.type == BaseEnemyController.MonsterType.Dragon)
+        {
+            targetType = BaseEnemyController.MonsterType.Knight;
+        }
+        else
+        {
+            return false;
+        }
+        foreach (BaseEnemyController e in charmedEnemies)
+        {
+            if(!e.enabled || !enemy.enabled)
+            {
+                continue;
+            }
+            if(e.type == targetType)
+            {
+                e.OnPairTo(enemy);
+                enemy.OnPairedTo(e);
+                Invoke("LoadEnding()", 5f);
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    [SerializeField]
+    string endingScene;
+    public void LoadEnding()
+    {
+        SceneManager.LoadScene(endingScene);
     }
 
     public void LogCharmedEnemy(BaseEnemyController enemy)
