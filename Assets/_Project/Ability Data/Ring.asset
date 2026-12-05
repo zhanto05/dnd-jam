@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Ring
   m_EditorClassIdentifier: top-assembly::MonsterAbiliityData
   abilityName: Ring
-  abilityIcon: {fileID: 750087568, guid: e90b108baee6b8847ba486eccf37848e, type: 3}
+  abilityIcon: {fileID: -964895252, guid: 2a99cf77f2adcb04db74caaf61077602, type: 3}
   monsterType: 4

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Mimic Power
   m_EditorClassIdentifier: top-assembly::MonsterAbiliityData
   abilityName: Dictionary
-  abilityIcon: {fileID: -510983989, guid: e90b108baee6b8847ba486eccf37848e, type: 3}
+  abilityIcon: {fileID: -1165538548, guid: 2a99cf77f2adcb04db74caaf61077602, type: 3}
   monsterType: 2

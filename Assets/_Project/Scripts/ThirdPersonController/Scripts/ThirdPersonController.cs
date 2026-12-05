@@ -562,6 +562,7 @@ namespace StarterAssets
                     {
                         abilityCont.abilityList.Remove(lockScript.abiliityData);
                         lockScript.OnUnlock();
+                        return true;
                     }
                 }
                 if (hit.collider.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemy))

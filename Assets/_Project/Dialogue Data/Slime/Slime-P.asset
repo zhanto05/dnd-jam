@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8209b5e38ce5ea7418f1da799395d5e7, type: 3}
+  m_Name: Slime-P
+  m_EditorClassIdentifier: top-assembly::MonsterDialogueData
+  type: 1
+  temper: 1
+  dialogueDataTest:
+    dialogue: []
+  dialogueOpener: 
+  dialogueSuccess: 
+  dialogueFail: 
+  speciesName: 
+  dialogueFrontPortrait: {fileID: -999129748037672376, guid: 720babca53b945945a9110f678f5674e, type: 3}
+  portraitEyesSprite: {fileID: 0}
+  portraitEyesOffset: {x: 0, y: 0, z: 0}
+  portraitBlushSprite: {fileID: 0}
+  portraitBlushOffset: {x: 0, y: 0, z: 0}
+  dialogueBackPortrait: {fileID: 1272355068, guid: 720babca53b945945a9110f678f5674e, type: 3}
+  heldItem: {fileID: 11400000, guid: 63f587f24c1a4bb4d96232fb27eb39e3, type: 2}
+  toJson: "{\n    \"dialogue\": []\n}"
+  doLoadDromJson: 0
+  fromJson: 
