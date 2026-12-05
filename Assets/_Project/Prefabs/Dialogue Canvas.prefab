@@ -279,6 +279,11 @@ MonoBehaviour:
       y: 120
       width: 960
       height: 480
+    replyOptionsDefaultCol: {r: 1, g: 0.5176471, b: 0.69803923, a: 0}
+    replyOptionsHighlightedCol: {r: 1, g: 0.5176471, b: 0.69803923, a: 1}
+    replyOptionsColK: 8
+    replyHighlightBuffer: 0.1
+    replyHighlightVelReq: {x: 0.6, y: 1.3}
     replyDuration: 4
     totalDuration: 10
     animSpeed: 1
@@ -309,6 +314,11 @@ MonoBehaviour:
   - {fileID: 5617385150490092490}
   - {fileID: 7453649475679205096}
   - {fileID: 1513173194465909925}
+  replyOptionsImages:
+  - {fileID: 4656463334860586427}
+  - {fileID: 7645788388097288345}
+  - {fileID: 1843165988819976916}
+  highlightedIndex: 0
   dialogueText: This is test dialogue. <wavy>This is wavy dialogue.</wavy> <shaky>This is shaky dialogue.</shaky> This is dialogue...<delay amt=1.0> with delay!
 --- !u!1 &899771824197473895
 GameObject:
@@ -1704,8 +1714,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 16, y: -16}
-  m_SizeDelta: {x: -352, y: -224}
+  m_AnchoredPosition: {x: 24, y: -16}
+  m_SizeDelta: {x: -304, y: -224}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7844316025404544491
 GameObject:
@@ -2409,10 +2419,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8548172394204275981, guid: 8874c35476971c64f89f665f59840296, type: 3}
-      propertyPath: m_fontSize
-      value: 72
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2429,6 +2435,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18d8075e66c491f4a864ca5c9c2c51f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaggableText
+--- !u!114 &1843165988819976916 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 971274368213688388, guid: 8874c35476971c64f89f665f59840296, type: 3}
+  m_PrefabInstance: {fileID: 1508307129757590160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!224 &8311467684507396171 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7473396500137003739, guid: 8874c35476971c64f89f665f59840296, type: 3}
@@ -2527,8 +2544,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8548172394204275981, guid: 8874c35476971c64f89f665f59840296, type: 3}
-      propertyPath: m_fontSize
-      value: 72
+      propertyPath: m_text
+      value: 'Answer Option
+
+'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2540,6 +2559,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7473396500137003739, guid: 8874c35476971c64f89f665f59840296, type: 3}
   m_PrefabInstance: {fileID: 5613099627720957439}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4656463334860586427 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 971274368213688388, guid: 8874c35476971c64f89f665f59840296, type: 3}
+  m_PrefabInstance: {fileID: 5613099627720957439}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &5617385150490092490 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4866812305702453, guid: 8874c35476971c64f89f665f59840296, type: 3}
@@ -2643,10 +2673,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8548172394204275981, guid: 8874c35476971c64f89f665f59840296, type: 3}
-      propertyPath: m_fontSize
-      value: 72
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2668,3 +2694,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18d8075e66c491f4a864ca5c9c2c51f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaggableText
+--- !u!114 &7645788388097288345 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 971274368213688388, guid: 8874c35476971c64f89f665f59840296, type: 3}
+  m_PrefabInstance: {fileID: 7449486926358890717}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image

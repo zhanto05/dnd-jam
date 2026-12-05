@@ -63,7 +63,6 @@ public class MonsterAbilityUIController : MonoBehaviour
         for(int i = 0; i < abilityIconImages.Length; i++)
         {
             int index = LoopingIndexOffsetFromSelection(i - selectedAbilityIconIndex);
-            print(index);
             if(index != -666)
             {
                 abilityIconImages[i].sprite = monsterAbiliityController.abilityList[index].abilityIcon;

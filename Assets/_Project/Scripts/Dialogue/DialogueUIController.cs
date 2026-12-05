@@ -54,6 +54,14 @@ public class DialogueUIController : MonoBehaviour
         public Vector2 replyBoxSlideTime;
         public Rect replyBoxHidden;
         public Rect replyBoxRevealed;
+
+        public Color replyOptionsDefaultCol;
+        public Color replyOptionsHighlightedCol;
+        public float replyOptionsColK;
+
+
+        public float replyHighlightBuffer;
+        public Vector2 replyHighlightVelReq;
         public float replyDuration;
 
         [Header("General")]
@@ -124,8 +132,37 @@ public class DialogueUIController : MonoBehaviour
     RectTransform replyBoxRect;
     [SerializeField]
     TaggableText[] replyOptions;
+    [SerializeField]
+    Image[] replyOptionsImages;
     int correctIndex, wrongIndex1, wrongIndex2;
+
+    [SerializeField]
+    int highlightedIndex;
+    int selectedIndex;
+    float replyHighlightBufferTimer;
     bool replyBoxOut;
+
+    void MouseSelection()
+    {
+        if (!replyBoxOut || replyHighlightBufferTimer > 0f)
+        {
+            replyHighlightBufferTimer -= Time.unscaledDeltaTime;
+            return;
+        }
+        float mouseDeltaY = _playerInput.actions.FindAction("look").ReadValue<Vector2>().y;
+        float mouseDir = Mathf.Sign(mouseDeltaY);
+        if(Mathf.Abs(mouseDeltaY) > uiData.replyHighlightVelReq.x)
+        {
+            float moveAmt = 1f;
+            if(Mathf.Abs(mouseDeltaY) > uiData.replyHighlightVelReq.y)
+            {
+                moveAmt = 2f;
+            }
+            highlightedIndex = Mathf.Clamp(highlightedIndex + Mathf.CeilToInt(mouseDir * moveAmt), 0, 2);
+            replyHighlightBufferTimer = uiData.replyHighlightBuffer;
+            print("MOUSE SCROLLED! " + mouseDeltaY);
+        }
+    }
 
     //schizo
     public void ShuffleOptions(out int correct, out int wrong1, out int wrong2)
@@ -166,6 +203,8 @@ public class DialogueUIController : MonoBehaviour
         replyOptions[wrongIndex2].SetText(data.wrongAnswer2, true);
         replyBoxOut = false;
         replyActive = true;
+        highlightedIndex = 1;
+        selectedIndex = -1;
     }
 
     float t;
@@ -246,6 +285,7 @@ public class DialogueUIController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        replyBoxOut = tReply > uiData.replyBoxSlideTime.x + uiData.replyBoxSlideTime.y;
         if (active)
         {
             t = Mathf.Clamp(t + Time.unscaledDeltaTime * uiData.animSpeed, 0f, uiData.totalDuration);
@@ -270,9 +310,11 @@ public class DialogueUIController : MonoBehaviour
                 case DialogueState.Printing:
                     break;
                 case DialogueState.Response:
-                    if(tReply > uiData.replyBoxSlideTime.x + uiData.replyBoxSlideTime.y)
+                    if(replyBoxOut)
                     {
                         //reply box is in view, poll here!
+                        MouseSelection();
+
                         if (_playerInput.actions.FindAction("attack").IsPressed())
                         {
                             replyActive = false;
@@ -312,7 +354,6 @@ public class DialogueUIController : MonoBehaviour
             t = 0f;
             UpdateUI();
         }
-
 
 
         if (isInTimeout())
@@ -361,6 +402,18 @@ public class DialogueUIController : MonoBehaviour
         float tReplyBoxSlide = scaledT(tReply, uiData.replyBoxSlideTime);
 
         ModifyRectTransform(replyBoxRect, uiData.replyBoxHidden, uiData.replyBoxRevealed, tReplyBoxSlide);
+
+        for(int i = 0; i < 3; i++)
+        {
+            if(i == highlightedIndex)
+            {
+                replyOptionsImages[i].color = Color.Lerp(replyOptionsImages[i].color, uiData.replyOptionsHighlightedCol, Time.unscaledTime * uiData.replyOptionsColK);
+            }
+            else
+            {
+                replyOptionsImages[i].color = Color.Lerp(replyOptionsImages[i].color, uiData.replyOptionsDefaultCol, Time.unscaledTime * uiData.replyOptionsColK);
+            }
+        }
     }
 
     public bool isInTimeout()
