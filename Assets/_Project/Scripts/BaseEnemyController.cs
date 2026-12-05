@@ -44,6 +44,10 @@ public class BaseEnemyController : MonoBehaviour
     {
         SetCharmWings(state && wings);
         SetCharmEyes(state && wings);
+        if(charmIndicator == null)
+        {
+            return;
+        }
         if (state && charmIndicator.isStopped)
         {
             charmIndicator.Play();
@@ -59,15 +63,27 @@ public class BaseEnemyController : MonoBehaviour
     }
     protected void SetCharmWings(bool state)
     {
+        if(charmWings == null)
+        {
+            return;
+        }
         charmWings.SetActive(state);
     }
     protected void SetCharmEyes(bool state)
     {
+        if(charmEyes == null)
+        {
+            return;
+        }
         charmEyes.SetActive(state);
     }
     protected void SetPairIndicator(bool state)
     {
         SetCharmEyes(state);
+        if(pairIndicator == null)
+        {
+            return;
+        }
         if (state && pairIndicator.isStopped)
         {
             pairIndicator.Play();
@@ -215,7 +231,7 @@ public class BaseEnemyController : MonoBehaviour
 
     protected virtual void Update()
     {
-        dialoguePrompt.SetActive(isPaired && !isSolved);
+        dialoguePrompt.SetActive(isPaired && !isSolved && type != MonsterType.Dragon && type != MonsterType.Knight);
     }
 
     public virtual void OnCharm()

@@ -567,6 +567,7 @@ namespace StarterAssets
                 }
                 if (hit.collider.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemy))
                 {
+                    if(enemy.type == BaseEnemyController.MonsterType.Knight || enemy.type == BaseEnemyController.MonsterType.Dragon)
                     if (enemy.isPaired && !enemy.isSolved)
                     {
                         GameControllerScript.instance.BeginDialogueScreen(enemy, enemy.pairedMonster);
