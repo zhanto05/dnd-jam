@@ -44,6 +44,8 @@ public class DialogueUIController : MonoBehaviour
         public Vector2 loveBarSlideTime;
         public Rect loveBarHidden;
         public Rect loveBarRevealed;
+        public Vector2 loveBarFillPos;
+        public float loveBarTK;
 
         [Header("Cheer")]
         public Vector2 cheerPortraitSlideTime;
@@ -112,6 +114,8 @@ public class DialogueUIController : MonoBehaviour
     [SerializeField]
     RectTransform loveBarRect;
     [SerializeField]
+    Image loveBarBg;
+    [SerializeField]
     Image loveBarFill;
 
     [Header("Text")]
@@ -141,6 +145,9 @@ public class DialogueUIController : MonoBehaviour
     int selectedIndex;
     float replyHighlightBufferTimer;
     bool replyBoxOut;
+    bool hasReplied;
+
+    
 
     void MouseSelection()
     {
@@ -203,11 +210,24 @@ public class DialogueUIController : MonoBehaviour
         replyActive = true;
         highlightedIndex = 1;
         selectedIndex = -1;
+        hasReplied = false;
+    }
+
+    [SerializeField]
+    float loveT;
+    float loveTVisual;
+    float loveTVisualError()
+    {
+        return loveT - loveTVisual;
+    }
+    void SetLoveBarFill(float t)
+    {
+        float t_ = Mathf.Clamp01(t);
+        loveBarFill.rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(uiData.loveBarFillPos.x, uiData.loveBarFillPos.y, t_), loveBarFill.rectTransform.anchoredPosition.y);
     }
 
     float t;
     float tReply;
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -235,6 +255,7 @@ public class DialogueUIController : MonoBehaviour
         currentDialogueOption = null;
         nextDialogueOption = null;
         t = 0f;
+        loveT = 0.5f;
         dialogueIndex = 0;
         textControl.visibleCharacters = 0;
         active = true;
@@ -312,13 +333,14 @@ public class DialogueUIController : MonoBehaviour
                     {
                         //reply box is in view, poll here!
                         MouseSelection();
-
-                        if (_playerInput.actions.FindAction("attack").IsPressed())
+                        if (_playerInput.actions.FindAction("attack").IsPressed() && !hasReplied)
                         {
                             selectedIndex = highlightedIndex;
                             if(selectedIndex == correctIndex)
                             {
                                 //CORRECT!
+                                loveT = Mathf.Clamp01(loveT+0.33f);
+                                /*
                                 replyActive = false;
                                 if (dialogueIndex >= 2)
                                 {
@@ -328,13 +350,41 @@ public class DialogueUIController : MonoBehaviour
                                 else
                                 {
                                     AdvanceDialogue();
-                                }
+                                }*/
                             }
                             else
                             {
+                                loveT = Mathf.Clamp01(loveT - 0.33f);
+                            }
+                            replyActive = false;
+                            hasReplied = true;
+                        }
+                    }
+                    if (hasReplied)
+                    {
+                        if (Mathf.Abs(loveTVisualError()) < 0.06f)
+                        {
+                            if (loveT == 0f)
+                            {
+                                //kicked out!
                                 GameControllerScript.instance.ExitDialogueScreen();
                                 timeoutTimer = 2f;
                             }
+                            else if (loveT == 1f)
+                            {
+                                //success! got item
+                                GameControllerScript.instance.ExitDialogueScreen();
+                                timeoutTimer = 2f;
+                            }
+                            else
+                            {
+                                //continue...
+                                AdvanceDialogue();
+                            }
+                        }
+                        else
+                        {
+                            print(loveTVisualError());
                         }
                     }
                     break;
@@ -398,9 +448,21 @@ public class DialogueUIController : MonoBehaviour
         }
         ModifyRectTransform(portraitLeftRect, uiData.portraitLeftHidden, uiData.portraitLeftRevealed, easeOutPow(tPortraitLeftSlide, 3f));
         ModifyRectTransform(portraitRightRect, uiData.portraitRightHidden, uiData.portraitRightRevealed, easeOutPow(tPortraitRightSlide, 3f));
+
         ModifyRectTransform(loveBarRect, uiData.loveBarHidden, uiData.loveBarRevealed, easeOutPow(tLoveBarSlide, 4f));
+        if(tLoveBarSlide > 0.9f)
+        {
+            loveTVisual = Mathf.Lerp(loveTVisual, loveT, Time.unscaledDeltaTime * uiData.loveBarTK);
+        }
+        else 
+        {
+            loveTVisual = 0f;
+        }
+        SetLoveBarFill(loveTVisual);
         ModifyRectTransform(cheerImage.rectTransform, uiData.cheerPortraitHidden, uiData.cheerPortraitRevealed, tCheerPortraitSlide);
         cheerImage.rectTransform.eulerAngles = Vector3.forward * (7.5f + Mathf.Sign(Mathf.Sin(Time.unscaledTime * 5f)) * 7.5f);
+
+
 
         UpdateReplyUI();
     }
