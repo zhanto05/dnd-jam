@@ -108,7 +108,11 @@ public class DialogueUIController : MonoBehaviour
     [SerializeField]
     Image portraitRight;
     [SerializeField]
-    bool test;
+    Image portraitRightEyes;
+    [SerializeField]
+    Image portraitRightBlush;
+    float portraitRightBlushT;
+    float portraitRightBlushTarget;
 
     [Header("Love Bar")]
     [SerializeField]
@@ -250,8 +254,33 @@ public class DialogueUIController : MonoBehaviour
         portraitLeft.sprite = monster1.dialogueBackPortrait;
         monsterReplier = monster1;
         portraitRight.sprite = monster2.dialogueFrontPortrait;
+
+        portraitRightEyes.enabled = monster2.portraitEyesSprite != null;
+        if (monster2.portraitEyesSprite != null)
+        {
+            portraitRightEyes.sprite = monster2.portraitEyesSprite;
+            portraitRightEyes.rectTransform.anchoredPosition = monster2.portraitEyesOffset;
+        }
+        else
+        {
+            portraitRightEyes.sprite = null;
+        }
+
+        portraitRightBlush.enabled = monster2.portraitBlushSprite != null;
+        if (monster2.portraitBlushSprite != null)
+        {
+            portraitRightBlush.sprite = monster2.portraitBlushSprite;
+            portraitRightBlush.rectTransform.anchoredPosition = monster2.portraitBlushOffset;
+        }
+        else
+        {
+            portraitRightBlush.sprite = null;
+        }
+        portraitRightBlushTarget = 0.5f;
+        portraitRightBlushT = 0.5f;
+
         monsterAsker = monster2;
-        dialogueData = monster2.dialogueDataTest;
+        dialogueData = monsterAsker.dialogueDataTest;
         currentDialogueOption = null;
         nextDialogueOption = null;
         t = 0f;
@@ -262,7 +291,7 @@ public class DialogueUIController : MonoBehaviour
         replyActive = false;
         opened = false;
         RollDialogue();
-        dialogueText = monster2.dialogueOpener;
+        dialogueText = monsterAsker.dialogueOpener;
         dialogState = DialogueState.Standby;
     }
 
@@ -340,6 +369,7 @@ public class DialogueUIController : MonoBehaviour
                             {
                                 //CORRECT!
                                 loveT = Mathf.Clamp01(loveT+0.33f);
+                                portraitRightBlushTarget = Mathf.Clamp01(portraitRightBlushTarget + 0.3f);
                                 /*
                                 replyActive = false;
                                 if (dialogueIndex >= 2)
@@ -354,7 +384,9 @@ public class DialogueUIController : MonoBehaviour
                             }
                             else
                             {
+                                //Incorrect...
                                 loveT = Mathf.Clamp01(loveT - 0.33f);
+                                portraitRightBlushTarget = Mathf.Clamp01(portraitRightBlushTarget - 0.5f);
                             }
                             replyActive = false;
                             hasReplied = true;
@@ -446,9 +478,11 @@ public class DialogueUIController : MonoBehaviour
         {
             bgImageOthers[i].enabled = bgEnable;
         }
+
         ModifyRectTransform(portraitLeftRect, uiData.portraitLeftHidden, uiData.portraitLeftRevealed, easeOutPow(tPortraitLeftSlide, 3f));
         ModifyRectTransform(portraitRightRect, uiData.portraitRightHidden, uiData.portraitRightRevealed, easeOutPow(tPortraitRightSlide, 3f));
-
+        portraitRightBlushT = Mathf.Lerp(portraitRightBlushT, portraitRightBlushTarget, Time.unscaledDeltaTime * 1f);
+        portraitRightBlush.color = Color.Lerp(new Color(1f, 1f, 1f, 0.3f), new Color(1f, 0.7f, 0.7f, 1f), portraitRightBlushT);
         ModifyRectTransform(loveBarRect, uiData.loveBarHidden, uiData.loveBarRevealed, easeOutPow(tLoveBarSlide, 4f));
         if(tLoveBarSlide > 0.9f)
         {
@@ -461,9 +495,6 @@ public class DialogueUIController : MonoBehaviour
         SetLoveBarFill(loveTVisual);
         ModifyRectTransform(cheerImage.rectTransform, uiData.cheerPortraitHidden, uiData.cheerPortraitRevealed, tCheerPortraitSlide);
         cheerImage.rectTransform.eulerAngles = Vector3.forward * (7.5f + Mathf.Sign(Mathf.Sin(Time.unscaledTime * 5f)) * 7.5f);
-
-
-
         UpdateReplyUI();
     }
 
