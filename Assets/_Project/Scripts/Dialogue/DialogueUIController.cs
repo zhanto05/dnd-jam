@@ -160,10 +160,8 @@ public class DialogueUIController : MonoBehaviour
             }
             highlightedIndex = Mathf.Clamp(highlightedIndex + Mathf.CeilToInt(mouseDir * moveAmt), 0, 2);
             replyHighlightBufferTimer = uiData.replyHighlightBuffer;
-            print("MOUSE SCROLLED! " + mouseDeltaY);
         }
     }
-
     //schizo
     public void ShuffleOptions(out int correct, out int wrong1, out int wrong2)
     {
@@ -317,15 +315,25 @@ public class DialogueUIController : MonoBehaviour
 
                         if (_playerInput.actions.FindAction("attack").IsPressed())
                         {
-                            replyActive = false;
-                            if (dialogueIndex >= 2)
+                            selectedIndex = highlightedIndex;
+                            if(selectedIndex == correctIndex)
                             {
-                                GameControllerScript.instance.ExitDialogueScreen();
-                                timeoutTimer = 2f;
+                                //CORRECT!
+                                replyActive = false;
+                                if (dialogueIndex >= 2)
+                                {
+                                    GameControllerScript.instance.ExitDialogueScreen();
+                                    timeoutTimer = 2f;
+                                }
+                                else
+                                {
+                                    AdvanceDialogue();
+                                }
                             }
                             else
                             {
-                                AdvanceDialogue();
+                                GameControllerScript.instance.ExitDialogueScreen();
+                                timeoutTimer = 2f;
                             }
                         }
                     }
