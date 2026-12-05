@@ -51,6 +51,11 @@ public class TaggableText : MonoBehaviour
     }
 
     public List<TagObject> parsedTags = new List<TagObject>();
+    public void SetText(string newText, bool setActive)
+    {
+        isActive = true;
+        SetText(newText);
+    }
     public void SetText(string newText)
     {
         if (text == newText)

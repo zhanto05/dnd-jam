@@ -29,6 +29,7 @@ public class MonsterDialogueData : ScriptableObject
         
         [Multiline]
         public string phrase;
+        public bool noReply;
         [Multiline]
         public string rightAnswer;
         [Multiline]

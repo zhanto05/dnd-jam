@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine.InputSystem;
 
 public class DialogueUIController : MonoBehaviour
@@ -48,6 +50,13 @@ public class DialogueUIController : MonoBehaviour
         public Rect cheerPortraitHidden;
         public Rect cheerPortraitRevealed;
 
+        [Header("Reply")]
+        public Vector2 replyBoxSlideTime;
+        public Rect replyBoxHidden;
+        public Rect replyBoxRevealed;
+        public float replyDuration;
+
+        [Header("General")]
         public float totalDuration;
         public float animSpeed;
 
@@ -109,8 +118,59 @@ public class DialogueUIController : MonoBehaviour
     [SerializeField]
     Image cheerImage;
 
+    [Header("Reply")]
+    public bool replyActive;
+    [SerializeField]
+    RectTransform replyBoxRect;
+    [SerializeField]
+    TaggableText[] replyOptions;
+    int correctIndex, wrongIndex1, wrongIndex2;
+    bool replyBoxOut;
+
+    //schizo
+    public void ShuffleOptions(out int correct, out int wrong1, out int wrong2)
+    {
+        correct = 0; wrong1 = 1; wrong2 = 2;
+        int[,] perms = { { 1, 2, 3 },
+                            {1, 3, 2 },
+                            {2, 1, 3 },
+                            {2, 3, 1 },
+                            {3, 1, 2 },
+                            {3, 2, 1 }
+                          };
+        int sel = Random.Range(0, 6);
+        for(int i = 0; i < 3; i++)
+        {
+            int num = perms[sel, i];
+            switch (num)
+            {
+                case 1:
+                    correct = i;
+                    break;
+                case 2:
+                    wrong1 = i;
+                    break;
+                case 3:
+                    wrong2 = i;
+                    break;
+            }
+        }
+    }
+    
+    public void StartReplyBox(MonsterDialogueData.DialogueOption data)
+    {
+        ShuffleOptions(out int corr, out int wr1, out int wr2);
+        correctIndex = corr; wrongIndex1 = wr1; wrongIndex2 = wr2;
+        replyOptions[correctIndex].SetText(data.rightAnswer, true);
+        replyOptions[wrongIndex1].SetText(data.wrongAnswer1, true);
+        replyOptions[wrongIndex2].SetText(data.wrongAnswer2, true);
+        replyBoxOut = false;
+        replyActive = true;
+    }
 
     float t;
+    float tReply;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -141,6 +201,7 @@ public class DialogueUIController : MonoBehaviour
         dialogueIndex = 0;
         textControl.visibleCharacters = 0;
         active = true;
+        replyActive = false;
         opened = false;
         RollDialogue();
         dialogueText = monster2.dialogueOpener;
@@ -188,6 +249,16 @@ public class DialogueUIController : MonoBehaviour
         if (active)
         {
             t = Mathf.Clamp(t + Time.unscaledDeltaTime * uiData.animSpeed, 0f, uiData.totalDuration);
+
+            if (replyActive)
+            {
+                tReply = Mathf.Clamp(tReply + Time.unscaledDeltaTime * uiData.animSpeed, 0f, uiData.replyDuration);
+            }
+            else
+            {
+                tReply = 0f;
+            }
+
             switch (dialogState)
             {
                 case DialogueState.Standby:
@@ -197,6 +268,25 @@ public class DialogueUIController : MonoBehaviour
                     }
                     break;
                 case DialogueState.Printing:
+                    break;
+                case DialogueState.Response:
+                    if(tReply > uiData.replyBoxSlideTime.x + uiData.replyBoxSlideTime.y)
+                    {
+                        //reply box is in view, poll here!
+                        if (_playerInput.actions.FindAction("attack").IsPressed())
+                        {
+                            replyActive = false;
+                            if (dialogueIndex >= 2)
+                            {
+                                GameControllerScript.instance.ExitDialogueScreen();
+                                timeoutTimer = 2f;
+                            }
+                            else
+                            {
+                                AdvanceDialogue();
+                            }
+                        }
+                    }
                     break;
                 case DialogueState.Await:
                     if (_playerInput.actions.FindAction("attack").IsPressed())
@@ -217,6 +307,8 @@ public class DialogueUIController : MonoBehaviour
         }
         else
         {
+            replyActive = false;
+            tReply = 0f;
             t = 0f;
             UpdateUI();
         }
@@ -260,6 +352,15 @@ public class DialogueUIController : MonoBehaviour
         ModifyRectTransform(loveBarRect, uiData.loveBarHidden, uiData.loveBarRevealed, easeOutPow(tLoveBarSlide, 4f));
         ModifyRectTransform(cheerImage.rectTransform, uiData.cheerPortraitHidden, uiData.cheerPortraitRevealed, tCheerPortraitSlide);
         cheerImage.rectTransform.eulerAngles = Vector3.forward * (7.5f + Mathf.Sign(Mathf.Sin(Time.unscaledTime * 5f)) * 7.5f);
+
+        UpdateReplyUI();
+    }
+
+    void UpdateReplyUI()
+    {
+        float tReplyBoxSlide = scaledT(tReply, uiData.replyBoxSlideTime);
+
+        ModifyRectTransform(replyBoxRect, uiData.replyBoxHidden, uiData.replyBoxRevealed, tReplyBoxSlide);
     }
 
     public bool isInTimeout()
@@ -351,7 +452,15 @@ public class DialogueUIController : MonoBehaviour
             textTimer = 0f;
         }
         textControl.visibleCharacters = rawText.Length;
-        dialogState = DialogueState.Await;
+        if (currentDialogueOption == null || (currentDialogueOption != null && currentDialogueOption.noReply))
+        {
+            dialogState = DialogueState.Await;
+        }
+        else
+        {
+            StartReplyBox(currentDialogueOption);
+            dialogState = DialogueState.Response;
+        }
         //if there are responses, go to DialogueState.Response instead
     }
 
