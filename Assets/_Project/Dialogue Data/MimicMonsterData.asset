@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8209b5e38ce5ea7418f1da799395d5e7, type: 3}
+  m_Name: MimicMonsterData
+  m_EditorClassIdentifier: top-assembly::MonsterDialogueData
+  type: 1
+  temper: 0
+  dialogueDataTest:
+    dialogue:
+    - phrase: PUT QUESTION 1 HERE
+      noReply: 0
+      rightAnswer: RIGHT ANSWER TO QUESTION 1
+      wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 1
+      wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 1
+    - phrase: PUT QUESTION 2 HERE
+      noReply: 0
+      rightAnswer: RIGHT ANSWER TO QUESTION 2
+      wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 2
+      wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 2
+    - phrase: PUT QUESTION 3 HERE
+      noReply: 0
+      rightAnswer: RIGHT ANSWER TO QUESTION 3
+      wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 3
+      wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 3
+    - phrase: PUT QUESTION 4 HERE
+      noReply: 0
+      rightAnswer: RIGHT ANSWER TO QUESTION 4
+      wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 4
+      wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 4
+    - phrase: PUT QUESTION 5 HERE
+      noReply: 0
+      rightAnswer: RIGHT ANSWER TO QUESTION 5
+      wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 5
+      wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 5
+  dialogueOpener: placeholder opener
+  dialogueSuccess: test 1 success
+  dialogueFail: test 1 fail
+  speciesName: Slime
+  dialogueFrontPortrait: {fileID: 2947700430309194720, guid: 1948cb5fde786cf4c8940ed900119429, type: 3}
+  portraitEyesSprite: {fileID: 0}
+  portraitEyesOffset: {x: 0, y: 0, z: 0}
+  portraitBlushSprite: {fileID: 0}
+  portraitBlushOffset: {x: 0, y: 0, z: 0}
+  dialogueBackPortrait: {fileID: -4198333785000026376, guid: 54afa4b07e91f1d43bc4bb39bae689a1, type: 3}
+  heldItem: {fileID: 11400000, guid: 40a172ec0558abb4596e44f3128eb248, type: 2}
+  toJson: "{\n    \"dialogue\": [\n        {\n            \"phrase\": \"PUT QUESTION 1 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 1\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 1\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 1\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 2 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 2\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 2\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 2\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 3 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 3\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 3\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 3\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 4 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 4\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 4\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 4\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 5 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 5\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 5\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 5\"\n        }\n    ]\n}"
+  doLoadDromJson: 0
+  fromJson: 

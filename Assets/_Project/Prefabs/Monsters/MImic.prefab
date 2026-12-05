@@ -80,6 +80,22 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 3.55
       objectReference: {fileID: 0}
+    - target: {fileID: 6366447410390314972, guid: 3b3c00771eef8d94da86b5c1254e5035, type: 3}
+      propertyPath: type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6366447410390314972, guid: 3b3c00771eef8d94da86b5c1254e5035, type: 3}
+      propertyPath: ability
+      value: 
+      objectReference: {fileID: 11400000, guid: 40a172ec0558abb4596e44f3128eb248, type: 2}
+    - target: {fileID: 6366447410390314972, guid: 3b3c00771eef8d94da86b5c1254e5035, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 25a7ef5e79c29a04ca69b310b52087cb, type: 2}
+    - target: {fileID: 6366447410390314972, guid: 3b3c00771eef8d94da86b5c1254e5035, type: 3}
+      propertyPath: abilityGranted
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7997171399934213163, guid: 3b3c00771eef8d94da86b5c1254e5035, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.77

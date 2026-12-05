@@ -9,7 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2199620911556522987}
-  m_Layer: 0
+  - component: {fileID: 9058692188545424148}
+  - component: {fileID: 4595553491378569605}
+  m_Layer: 7
   m_Name: Tablet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33,6 +35,46 @@ Transform:
   - {fileID: 8407294995133774345}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9058692188545424148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762686979501664332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34ed36f791666ad4793ca096d4225e0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: top-assembly::ItemLockScript
+  abiliityData: {fileID: 11400000, guid: 40a172ec0558abb4596e44f3128eb248, type: 2}
+  unlocked: 0
+  disableOnUnlock: {fileID: 0}
+  invokeOnUnlock:
+    m_PersistentCalls:
+      m_Calls: []
+  active: 1
+--- !u!65 &4595553491378569605
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762686979501664332}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.9875412, y: 3.2698767, z: 1}
+  m_Center: {x: 0.15712953, y: 1.674857, z: 0}
 --- !u!1 &2050059805332760632
 GameObject:
   m_ObjectHideFlags: 0
@@ -43,7 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 749305398797057140}
   - component: {fileID: 5608657776448126626}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: writing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105,7 +147,7 @@ GameObject:
   - component: {fileID: 8407294995133774345}
   - component: {fileID: 9001730112020724102}
   - component: {fileID: 2572040882336705492}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2460,46 +2502,20 @@ PrefabInstance:
       propertyPath: m_Name
       value: tablet
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e50a4a899092b254d84f62ee6b7007b1, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e50a4a899092b254d84f62ee6b7007b1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 749305398797057140}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e50a4a899092b254d84f62ee6b7007b1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4488870789740596739}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e50a4a899092b254d84f62ee6b7007b1, type: 3}
 --- !u!4 &2463514253141641312 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e50a4a899092b254d84f62ee6b7007b1, type: 3}
   m_PrefabInstance: {fileID: 2718644016783814539}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2989257130255504090 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e50a4a899092b254d84f62ee6b7007b1, type: 3}
-  m_PrefabInstance: {fileID: 2718644016783814539}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &4488870789740596739
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2989257130255504090}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4999432379968118326, guid: e50a4a899092b254d84f62ee6b7007b1, type: 3}
