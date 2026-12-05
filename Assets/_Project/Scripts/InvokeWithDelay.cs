@@ -9,7 +9,7 @@ public class InvokeWithDelay : MonoBehaviour
 
     public void InvokeDelay()
     {
-        unityEvent?.Invoke();
+        StartCoroutine(Delay());
     }
 
     private IEnumerator Delay()
