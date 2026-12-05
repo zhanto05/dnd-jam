@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4632293614625658283}
   - component: {fileID: 6366447410390314972}
+  - component: {fileID: 3095781848263574394}
   - component: {fileID: 7634012182811447639}
   - component: {fileID: 3264621344381361169}
   m_Layer: 6
@@ -53,6 +54,8 @@ MonoBehaviour:
   graphic: {fileID: 4578670415998362768}
   controller: {fileID: 3264621344381361169}
   type: 0
+  ability: {fileID: 0}
+  abilityGranted: 0
   dialogueData: {fileID: 11400000, guid: 8582600715dc0ba4c8afcc9513c1bf9e, type: 2}
   charmIndicator: {fileID: 3516097919316409393}
   pairIndicator: {fileID: 8388489374852382608}
@@ -68,8 +71,32 @@ MonoBehaviour:
   terminalVelocity: -53
   isPaired: 0
   pairedMonster: {fileID: 0}
+  isSolved: 0
   charm: 0
   uncharm: 0
+--- !u!136 &3095781848263574394
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903563041086953242}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.6
+  m_Height: 1.5
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.75, z: 0}
 --- !u!135 &7634012182811447639
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -87,7 +114,7 @@ SphereCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0.5, z: 0}

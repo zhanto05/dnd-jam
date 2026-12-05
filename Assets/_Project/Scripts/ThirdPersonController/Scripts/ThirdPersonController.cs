@@ -343,8 +343,6 @@ namespace StarterAssets
             }
         }
 
-        
-
         private void JumpAndGravity()
         {
             if (Grounded)
@@ -447,7 +445,7 @@ namespace StarterAssets
                 if (hit.collider.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemy))
                 {
 
-                    if (enemy.isPaired && hit.distance < startDialogueRange)
+                    if (enemy.isPaired && !enemy.isSolved && hit.distance < startDialogueRange)
                     {
                         crosshair.SetCrosshairState(CrosshairController.CrosshairState.Talk);
                     }
@@ -540,9 +538,9 @@ namespace StarterAssets
             {
                 if(hit.collider.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemy))
                 {
-                    if (enemy.isPaired)
+                    if (enemy.isPaired && !enemy.isSolved)
                     {
-                        GameControllerScript.instance.BeginDialogueScreen(enemy.dialogueData, enemy.pairedMonster.dialogueData);
+                        GameControllerScript.instance.BeginDialogueScreen(enemy, enemy.pairedMonster);
                         return true;
                     }
                 }

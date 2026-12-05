@@ -242,15 +242,19 @@ public class DialogueUIController : MonoBehaviour
 
     float timeoutTimer;
 
-    public enum DialogueState { Standby, Printing, Await, Response, Finish};
+    public enum DialogueState { Standby, Printing, Await, Response, Result, Finish};
 
     bool opened;
 
+    BaseEnemyController monsterA, monsterB;
+    
     MonsterDialogueData monsterAsker, monsterReplier;
     MonsterDialogueData.DialogueData dialogueData;
     MonsterDialogueData.DialogueOption currentDialogueOption, nextDialogueOption;
-    public void BeginDialogue(MonsterDialogueData monster1, MonsterDialogueData monster2)
+    public void BeginDialogue(BaseEnemyController monsterA_, BaseEnemyController monsterB_)
     {
+        monsterA = monsterA_; monsterB = monsterB_;
+        MonsterDialogueData monster1 = monsterA.dialogueData, monster2 = monsterB.dialogueData;
         portraitLeft.sprite = monster1.dialogueBackPortrait;
         monsterReplier = monster1;
         portraitRight.sprite = monster2.dialogueFrontPortrait;
@@ -284,12 +288,14 @@ public class DialogueUIController : MonoBehaviour
         currentDialogueOption = null;
         nextDialogueOption = null;
         t = 0f;
+        mistakeCount = 0f;
         loveT = 0.5f;
         dialogueIndex = 0;
         textControl.visibleCharacters = 0;
         active = true;
         replyActive = false;
         opened = false;
+        dateIsOver = false;
         RollDialogue();
         dialogueText = monsterAsker.dialogueOpener;
         dialogState = DialogueState.Standby;
@@ -328,8 +334,14 @@ public class DialogueUIController : MonoBehaviour
 
     public void ExitDialogue()
     {
+        monsterA = null;
+        monsterB = null;
+        monsterAsker = null;
         active = false;
     }
+
+    float mistakeCount;
+
     // Update is called once per frame
     void Update()
     {
@@ -385,7 +397,8 @@ public class DialogueUIController : MonoBehaviour
                             else
                             {
                                 //Incorrect...
-                                loveT = Mathf.Clamp01(loveT - 0.33f);
+                                mistakeCount++;
+                                loveT = Mathf.Clamp01(loveT - 0.33f * mistakeCount);
                                 portraitRightBlushTarget = Mathf.Clamp01(portraitRightBlushTarget - 0.5f);
                             }
                             replyActive = false;
@@ -398,15 +411,13 @@ public class DialogueUIController : MonoBehaviour
                         {
                             if (loveT == 0f)
                             {
+                                OnFailDate();
                                 //kicked out!
-                                GameControllerScript.instance.ExitDialogueScreen();
-                                timeoutTimer = 2f;
                             }
                             else if (loveT == 1f)
                             {
+                                OnSucceedDate();
                                 //success! got item
-                                GameControllerScript.instance.ExitDialogueScreen();
-                                timeoutTimer = 2f;
                             }
                             else
                             {
@@ -419,6 +430,16 @@ public class DialogueUIController : MonoBehaviour
                             print(loveTVisualError());
                         }
                     }
+                    break;
+                case DialogueState.Result:
+                    if (_playerInput.actions.FindAction("attack").IsPressed())
+                    {
+                        dialogState = DialogueState.Finish;
+                    }
+                    break;
+                case DialogueState.Finish:
+                    GameControllerScript.instance.ExitDialogueScreen();
+                    timeoutTimer = 2f;
                     break;
                 case DialogueState.Await:
                     if (_playerInput.actions.FindAction("attack").IsPressed())
@@ -454,10 +475,23 @@ public class DialogueUIController : MonoBehaviour
         activePrev = active;
     }
 
-    public void OnSuccess()
+    bool dateIsOver;
+    public void OnSucceedDate()
     {
-
+        dateIsOver = true;
+        monsterA.isSolved = true;
+        monsterB.isSolved = true;
+        GameControllerScript.instance.GrantItem(monsterA.dialogueData.heldItem);
+        monsterA.abilityGranted = true;
+        monsterB.abilityGranted = true;
+        StartDialogue(monsterAsker.dialogueSuccess);
     }
+    public void OnFailDate()
+    {
+        dateIsOver = true;
+        StartDialogue(monsterAsker.dialogueFail);
+    }
+
 
     public void UpdateUI()
     {
@@ -467,7 +501,6 @@ public class DialogueUIController : MonoBehaviour
         float tPortraitRightSlide = scaledT(t, uiData.portraitRightSlideTime);
         float tLoveBarSlide = scaledT(t, uiData.loveBarSlideTime);
         float tCheerPortraitSlide = scaledT(t, uiData.cheerPortraitSlideTime);
-
 
         parentGroup.alpha = t;
         flashImage.color = uiData.flashGradient.Evaluate(tFlash);
@@ -606,14 +639,21 @@ public class DialogueUIController : MonoBehaviour
             textTimer = 0f;
         }
         textControl.visibleCharacters = rawText.Length;
-        if (currentDialogueOption == null || (currentDialogueOption != null && currentDialogueOption.noReply))
+        if (dateIsOver)
         {
-            dialogState = DialogueState.Await;
+            dialogState = DialogueState.Result;
         }
         else
         {
-            StartReplyBox(currentDialogueOption);
-            dialogState = DialogueState.Response;
+            if (currentDialogueOption == null || (currentDialogueOption != null && currentDialogueOption.noReply))
+            {
+                dialogState = DialogueState.Await;
+            }
+            else
+            {
+                StartReplyBox(currentDialogueOption);
+                dialogState = DialogueState.Response;
+            }
         }
         //if there are responses, go to DialogueState.Response instead
     }

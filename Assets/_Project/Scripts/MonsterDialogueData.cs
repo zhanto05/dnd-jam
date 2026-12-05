@@ -8,6 +8,19 @@ public class MonsterDialogueData : ScriptableObject
     public BaseEnemyController.MonsterType type;
     public enum Temper { Angry, Pickme, Sad};
     public Temper temper;
+
+    public DialogueData dialogueDataTest;
+
+    public string dialogueOpener;
+    public string dialogueSuccess;
+    public string dialogueFail;
+
+    [System.Serializable]
+    public class DialogueData
+    {
+        public List<DialogueOption> dialogue;
+    }
+
     public string speciesName;
     public Sprite dialogueFrontPortrait;
     public Sprite portraitEyesSprite;
@@ -18,16 +31,7 @@ public class MonsterDialogueData : ScriptableObject
 
     public Sprite dialogueBackPortrait;
 
-    public DialogueData dialogueDataTest;
-
-    public string dialogueOpener;
-
-
-    [System.Serializable]
-    public class DialogueData
-    {
-        public List<DialogueOption> dialogue;
-    }
+    public MonsterAbiliityData heldItem;
 
     [System.Serializable]
     public class DialogueOption

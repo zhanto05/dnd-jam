@@ -300,7 +300,7 @@
                 {
                     "name": "",
                     "id": "d65095ee-028c-478c-99a3-319f47ed3a7f",
-                    "path": "<Keyboard>/e",
+                    "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
                     "groups": ";KeyboardMouse",

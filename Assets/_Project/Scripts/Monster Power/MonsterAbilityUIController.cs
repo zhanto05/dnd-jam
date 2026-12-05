@@ -56,7 +56,7 @@ public class MonsterAbilityUIController : MonoBehaviour
             for (int i = 0; i < abilityIconImages.Length; i++)
             {
                 abilityIconImages[i].sprite = null;
-                abilityIconImages[i].color = Color.magenta;
+                abilityIconImages[i].color = Color.clear;
             }
             return;
         }

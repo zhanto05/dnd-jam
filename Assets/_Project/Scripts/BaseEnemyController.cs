@@ -11,6 +11,8 @@ public class BaseEnemyController : MonoBehaviour
     public enum MonsterType { Test, Slime, Mimic, Golem, Knight};
     [Header("Monster Type")]
     public MonsterType type;
+    public MonsterAbiliityData ability;
+    public bool abilityGranted;
     public MonsterDialogueData dialogueData;
 
     [SerializeField]
@@ -35,7 +37,6 @@ public class BaseEnemyController : MonoBehaviour
     float gravity;
     [SerializeField]
     float terminalVelocity;
-
 
     protected void SetCharmIndicator(bool state, bool wings)
     {
@@ -208,6 +209,7 @@ public class BaseEnemyController : MonoBehaviour
     protected virtual void Start()
     {
         controller = GetComponent<CharacterController>();
+        Physics.IgnoreCollision(GameControllerScript.instance.player.GetComponent<Collider>(), GetComponent<Collider>(), true);
     }
 
     protected virtual void Update()
@@ -230,6 +232,7 @@ public class BaseEnemyController : MonoBehaviour
     {
 
     }
+    public bool isSolved;
     public Vector3 playerDistance()
     {
         return GameControllerScript.instance.player.transform.position - transform.position;
@@ -277,7 +280,7 @@ public class BaseEnemyController : MonoBehaviour
 
     protected virtual void ForceMove(Vector3 vel)
     {
-        controller.Move(vel * Time.deltaTime);
+        controller.Move(vel);
     }
 
     protected virtual void OnDrawGizmosSelected()

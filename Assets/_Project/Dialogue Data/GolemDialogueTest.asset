@@ -14,32 +14,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: top-assembly::MonsterDialogueData
   type: 3
   temper: 0
-  speciesName: Golem
-  dialogueFrontPortrait: {fileID: -6412416351187408743, guid: da0d71f536dffa849868676a81bec511, type: 3}
-  dialogueBackPortrait: {fileID: -1384834378499385351, guid: c83726335ade6d64481c226e8085fe22, type: 3}
   dialogueDataTest:
     dialogue:
     - phrase: PUT QUESTION 1 HERE
+      noReply: 0
       rightAnswer: RIGHT ANSWER TO QUESTION 1
       wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 1
       wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 1
     - phrase: PUT QUESTION 2 HERE
+      noReply: 0
       rightAnswer: RIGHT ANSWER TO QUESTION 2
       wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 2
       wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 2
     - phrase: PUT QUESTION 3 HERE
+      noReply: 0
       rightAnswer: RIGHT ANSWER TO QUESTION 3
       wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 3
       wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 3
     - phrase: PUT QUESTION 4 HERE
+      noReply: 0
       rightAnswer: RIGHT ANSWER TO QUESTION 4
       wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 4
       wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 4
     - phrase: PUT QUESTION 5 HERE
+      noReply: 0
       rightAnswer: RIGHT ANSWER TO QUESTION 5
       wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 5
       wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 5
-  dialogueOpener: un un un un un
-  toJson: "{\n    \"dialogue\": [\n        {\n            \"phrase\": \"PUT QUESTION 1 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 1\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 1\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 1\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 2 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 2\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 2\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 2\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 3 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 3\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 3\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 3\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 4 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 4\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 4\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 4\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 5 HERE\",\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 5\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 5\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 5\"\n        }\n    ]\n}"
+  dialogueOpener: Golem Date!
+  dialogueSuccess: Success! The golems gave you a heavy rock. Maybe it could weigh something down...
+  dialogueFail: Date failed! We'll have to try again...
+  speciesName: Golem
+  dialogueFrontPortrait: {fileID: -6412416351187408743, guid: da0d71f536dffa849868676a81bec511, type: 3}
+  portraitEyesSprite: {fileID: 0}
+  portraitEyesOffset: {x: 0, y: 0, z: 0}
+  portraitBlushSprite: {fileID: 0}
+  portraitBlushOffset: {x: 0, y: 0, z: 0}
+  dialogueBackPortrait: {fileID: -1384834378499385351, guid: c83726335ade6d64481c226e8085fe22, type: 3}
+  heldItem: {fileID: 11400000, guid: e21a559dbbb621d41ad95f9484d09b36, type: 2}
+  toJson: "{\n    \"dialogue\": [\n        {\n            \"phrase\": \"PUT QUESTION 1 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 1\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 1\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 1\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 2 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 2\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 2\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 2\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 3 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 3\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 3\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 3\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 4 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 4\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 4\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 4\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 5 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 5\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 5\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 5\"\n        }\n    ]\n}"
   doLoadDromJson: 0
   fromJson: 

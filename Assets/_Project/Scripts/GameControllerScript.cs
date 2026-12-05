@@ -7,7 +7,6 @@ using System.Collections.Generic;
 public class GameControllerScript : MonoBehaviour
 {
     public static GameControllerScript instance;
-
     private void Awake()
     {
         if(instance != null)
@@ -16,7 +15,6 @@ public class GameControllerScript : MonoBehaviour
         }
         instance = this;
     }
-
     public GameObject player;
     public List<BaseEnemyController> charmedEnemies = new List<BaseEnemyController>();
     public DialogueUIController dialogueUIController;
@@ -54,7 +52,7 @@ public class GameControllerScript : MonoBehaviour
         charmedEnemies.Remove(enemy);
     }
 
-    public void BeginDialogueScreen(MonsterDialogueData monster1, MonsterDialogueData monster2)
+    public void BeginDialogueScreen(BaseEnemyController monster1, BaseEnemyController monster2)
     {
         //pause game
         if (dialogueUIController.isInTimeout())
@@ -63,6 +61,11 @@ public class GameControllerScript : MonoBehaviour
         }
         PauseController.instance.SetDialoguePause(true);
         dialogueUIController.BeginDialogue(monster1, monster2);
+    }
+
+    public void GrantItem(MonsterAbiliityData data)
+    {
+        player.GetComponent<MonsterAbiliityController>().abilityList.Add(data);
     }
 
     public void ExitDialogueScreen()

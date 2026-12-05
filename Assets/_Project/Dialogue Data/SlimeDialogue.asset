@@ -14,13 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: top-assembly::MonsterDialogueData
   type: 1
   temper: 0
-  speciesName: Slime
-  dialogueFrontPortrait: {fileID: -999129748037672376, guid: 720babca53b945945a9110f678f5674e, type: 3}
-  portraitEyesSprite: {fileID: -629582955, guid: 720babca53b945945a9110f678f5674e, type: 3}
-  portraitEyesOffset: {x: -64, y: 48, z: 0}
-  portraitBlushSprite: {fileID: 402549584, guid: 720babca53b945945a9110f678f5674e, type: 3}
-  portraitBlushOffset: {x: -72, y: -64, z: 0}
-  dialogueBackPortrait: {fileID: 1272355068, guid: 720babca53b945945a9110f678f5674e, type: 3}
   dialogueDataTest:
     dialogue:
     - phrase: PUT QUESTION 1 HERE
@@ -48,7 +41,17 @@ MonoBehaviour:
       rightAnswer: RIGHT ANSWER TO QUESTION 5
       wrongAnswer1: FIRST WRONG ANSWER TO QUESTION 5
       wrongAnswer2: SECOND WRONG ANSWER TO QUESTION 5
-  dialogueOpener: ME EAT YOU WHOLE.
+  dialogueOpener: Slime Date!
+  dialogueSuccess: Success! The slimes gave you a pile of toxic goo. It looks like it could melt steel...
+  dialogueFail: Date failed! We'll have to try again...
+  speciesName: Slime
+  dialogueFrontPortrait: {fileID: -999129748037672376, guid: 720babca53b945945a9110f678f5674e, type: 3}
+  portraitEyesSprite: {fileID: -629582955, guid: 720babca53b945945a9110f678f5674e, type: 3}
+  portraitEyesOffset: {x: -64, y: 48, z: 0}
+  portraitBlushSprite: {fileID: 402549584, guid: 720babca53b945945a9110f678f5674e, type: 3}
+  portraitBlushOffset: {x: -72, y: -64, z: 0}
+  dialogueBackPortrait: {fileID: 1272355068, guid: 720babca53b945945a9110f678f5674e, type: 3}
+  heldItem: {fileID: 11400000, guid: 63f587f24c1a4bb4d96232fb27eb39e3, type: 2}
   toJson: "{\n    \"dialogue\": [\n        {\n            \"phrase\": \"PUT QUESTION 1 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 1\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 1\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 1\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 2 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 2\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 2\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 2\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 3 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 3\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 3\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 3\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 4 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 4\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 4\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 4\"\n        },\n        {\n            \"phrase\": \"PUT QUESTION 5 HERE\",\n            \"noReply\": false,\n            \"rightAnswer\": \"RIGHT ANSWER TO QUESTION 5\",\n            \"wrongAnswer1\": \"FIRST WRONG ANSWER TO QUESTION 5\",\n            \"wrongAnswer2\": \"SECOND WRONG ANSWER TO QUESTION 5\"\n        }\n    ]\n}"
   doLoadDromJson: 0
   fromJson: 

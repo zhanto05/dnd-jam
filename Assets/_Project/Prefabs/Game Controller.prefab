@@ -742,15 +742,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dfefd77100d8cf4eb69de39d12c85d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: top-assembly::MonsterAbiliityController
-  abilityList:
-  - {fileID: 11400000, guid: 49c743e0c9bebd141bcc1d4700686ba7, type: 2}
-  - {fileID: 11400000, guid: 63f587f24c1a4bb4d96232fb27eb39e3, type: 2}
-  - {fileID: 11400000, guid: 40a172ec0558abb4596e44f3128eb248, type: 2}
-  - {fileID: 11400000, guid: e21a559dbbb621d41ad95f9484d09b36, type: 2}
-  - {fileID: 11400000, guid: e42f6f3bcfd05c949aee8d10e27ee288, type: 2}
-  - {fileID: 11400000, guid: 76c5ae1e11c925d49a0e99c075d5bb7c, type: 2}
-  - {fileID: 11400000, guid: 49c743e0c9bebd141bcc1d4700686ba7, type: 2}
-  - {fileID: 11400000, guid: 63f587f24c1a4bb4d96232fb27eb39e3, type: 2}
+  abilityList: []
   _input: {fileID: 1899815740934781860}
   selectedIndex: 0
   scrollBufferWindow: 0.1

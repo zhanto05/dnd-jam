@@ -62,7 +62,8 @@ public class TestMonsterController : BaseEnemyController
                         {
                             yVel = Mathf.Sign(yVel) * 4f;
                         }
-                        parent.transform.transform.Translate((vel + Vector3.up * yVel) * Time.deltaTime);
+                        parent.ForceMove((vel + Vector3.up * yVel) * Time.deltaTime);
+                        //parent.transform.transform.Translate((vel + Vector3.up * yVel) * Time.deltaTime);
                         if (timer > charmRiseTime)
                         {
                             timer = 0f;
@@ -96,7 +97,8 @@ public class TestMonsterController : BaseEnemyController
                         {
                             yVel = Mathf.Sign(yVel) * 4f;
                         }
-                        parent.transform.transform.Translate((vel + Vector3.up * yVel) * Time.deltaTime);
+                        parent.ForceMove((vel + Vector3.up * yVel) * Time.deltaTime);
+                        //parent.transform.transform.Translate((vel + Vector3.up * yVel) * Time.deltaTime);
                         if (timer > 7.5f && Physics.OverlapSphere(parent.transform.position, parent.controller.radius, parent.groundLayers).Length == 0)
                         {
                             finish = true;
@@ -200,7 +202,8 @@ public class TestMonsterController : BaseEnemyController
                         {
                             yVel = Mathf.Sign(yVel) * 4f;
                         }
-                        parent.transform.transform.Translate((vel + Vector3.up * yVel) * Time.deltaTime);
+                        parent.ForceMove((vel + Vector3.up * yVel) * Time.deltaTime);
+                        //parent.transform.transform.Translate((vel + Vector3.up * yVel) * Time.deltaTime);
                         if (timer > charmRiseTime)
                         {
                             timer = 0f;
@@ -235,7 +238,8 @@ public class TestMonsterController : BaseEnemyController
                         {
                             yVel = Mathf.Sign(yVel) * 4f;
                         }
-                        parent.transform.transform.Translate((vel + Vector3.up * yVel) * Time.deltaTime);
+                        parent.ForceMove((vel + Vector3.up * yVel) * Time.deltaTime);
+                        //parent.transform.transform.Translate((vel + Vector3.up * yVel) * Time.deltaTime);
                         break;
                     }
             }
