@@ -273,13 +273,13 @@ MonoBehaviour:
       serializedVersion: 2
       x: -1600
       y: 120
-      width: 960
+      width: 1280
       height: 480
     replyBoxRevealed:
       serializedVersion: 2
-      x: 560
+      x: 688
       y: 120
-      width: 960
+      width: 1280
       height: 480
     replyOptionsDefaultCol: {r: 1, g: 0.5176471, b: 0.69803923, a: 0}
     replyOptionsHighlightedCol: {r: 1, g: 0.5176471, b: 0.69803923, a: 1}
@@ -2074,8 +2074,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 560, y: 120}
-  m_SizeDelta: {x: 960, y: 480}
+  m_AnchoredPosition: {x: 688, y: 120}
+  m_SizeDelta: {x: 1280, y: 480}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8744063566263444400
 CanvasRenderer:
@@ -2453,10 +2453,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 64
+  m_fontSize: 72
   m_fontSizeBase: 64
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
