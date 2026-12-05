@@ -4353,15 +4353,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1098603880546704922, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.068103805
+      value: 0.06810372
       objectReference: {fileID: 0}
     - target: {fileID: 1098603880546704922, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.0022096022
+      value: -0.0022095994
       objectReference: {fileID: 0}
     - target: {fileID: 1098603880546704922, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9971512
+      value: 0.99715114
       objectReference: {fileID: 0}
     - target: {fileID: 1098603880546704922, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalRotation.z
@@ -4377,7 +4377,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1231260562733441298, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalPosition.z
+<<<<<<< HEAD
       value: 0
+=======
+      value: 40.75
+>>>>>>> d3739c06d28e194c0e8f15b6ff59d13a5ea1e3b6
       objectReference: {fileID: 0}
     - target: {fileID: 2544206657810495228, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_SortingLayer
@@ -4461,7 +4465,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7122216551091551399, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalPosition.z
+<<<<<<< HEAD
       value: -3.3000002
+=======
+      value: 37.450005
+>>>>>>> d3739c06d28e194c0e8f15b6ff59d13a5ea1e3b6
       objectReference: {fileID: 0}
     - target: {fileID: 7736679190994168968, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4473,7 +4481,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7736679190994168968, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalPosition.z
+<<<<<<< HEAD
       value: -4.38
+=======
+      value: 36.370003
+>>>>>>> d3739c06d28e194c0e8f15b6ff59d13a5ea1e3b6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
