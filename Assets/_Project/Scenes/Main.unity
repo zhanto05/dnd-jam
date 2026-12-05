@@ -4377,7 +4377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1231260562733441298, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -14.25
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2544206657810495228, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_SortingLayer
@@ -4461,7 +4461,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7122216551091551399, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -17.55
+      value: -3.3000002
       objectReference: {fileID: 0}
     - target: {fileID: 7736679190994168968, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4473,7 +4473,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7736679190994168968, guid: d971c0b8df2372041b4e4c36c52123f1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -18.630001
+      value: -4.38
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8593,7 +8593,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1636240377}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 4c5a5f1ff16f0fe479f12c86bfa40b99, type: 2}
   m_CullingMode: 0
