@@ -216,7 +216,7 @@ RectTransform:
   m_GameObject: {fileID: 1209658065017096162}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1979088165438436249}
@@ -1394,11 +1394,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: top-assembly::CrosshairController
   state: 0
+  prevState: 0
   crosshairImage: {fileID: 6508241030496274193}
   crosshairNormalSprite: {fileID: 7560987427076817584, guid: a30d86bd3af9d114eaf90c8077ef8091, type: 3}
   crosshairCharmSprite: {fileID: 885504357, guid: a30d86bd3af9d114eaf90c8077ef8091, type: 3}
   crosshairPairSprite: {fileID: 885504357, guid: a30d86bd3af9d114eaf90c8077ef8091, type: 3}
   crosshairTalkSprite: {fileID: -1005578861, guid: a30d86bd3af9d114eaf90c8077ef8091, type: 3}
+  crosshairNoItemSprite: {fileID: 0}
 --- !u!1 &8606444455952262339
 GameObject:
   m_ObjectHideFlags: 0

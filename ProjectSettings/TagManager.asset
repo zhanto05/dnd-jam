@@ -50,6 +50,9 @@ TagManager:
   - name: Player
     uniqueID: 3583480941
     locked: 0
+  - name: Super Top
+    uniqueID: 1338607931
+    locked: 0
   m_RenderingLayers:
   - Default
   - Light Layer 1

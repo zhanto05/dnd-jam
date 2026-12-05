@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class CrosshairController : MonoBehaviour
 {
     public enum CrosshairState { Normal, Charm, Pair, Talk, Item, NoItem}
-    public CrosshairState state;
+    public CrosshairState state, prevState;
 
     [SerializeField]
     Image crosshairImage;
@@ -19,6 +19,8 @@ public class CrosshairController : MonoBehaviour
     [SerializeField]
     Sprite crosshairNoItemSprite;
 
+    float shakeTimer;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,7 +30,23 @@ public class CrosshairController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (shakeTimer > 0f)
+        {
+            crosshairImage.rectTransform.anchoredPosition = Random.onUnitCircle * 24f * Mathf.Clamp01(shakeTimer / 0.16f);
+            shakeTimer -= Time.deltaTime;
+        }
+        else
+        {
+            crosshairImage.rectTransform.anchoredPosition = Vector2.zero;
+        }
+
+
+        if(state != CrosshairState.Normal && state != prevState)
+        {
+            shakeTimer = 0.16f;
+
+        }
+        prevState = state;
     }
 
     public void SetCrosshairState(CrosshairState newState)

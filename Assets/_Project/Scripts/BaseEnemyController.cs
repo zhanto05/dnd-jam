@@ -20,6 +20,8 @@ public class BaseEnemyController : MonoBehaviour
     [SerializeField]
     protected ParticleSystem pairIndicator;
     [SerializeField]
+    GameObject dialoguePrompt;
+    [SerializeField]
     GameObject charmWings;
     [SerializeField]
     GameObject charmEyes;
@@ -75,7 +77,6 @@ public class BaseEnemyController : MonoBehaviour
             pairIndicator.Stop();
         }
     }
-
     public class StateScheduler
     {
         EnemyState currentState, previousState;
@@ -214,7 +215,7 @@ public class BaseEnemyController : MonoBehaviour
 
     protected virtual void Update()
     {
-        
+        dialoguePrompt.SetActive(isPaired && !isSolved);
     }
 
     public virtual void OnCharm()

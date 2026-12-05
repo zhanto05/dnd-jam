@@ -315,6 +315,9 @@ public class TestMonsterController : BaseEnemyController
             scheduler.InterruptState(new IdleState(this));
             uncharm = false;
         }
+
+        
+
         scheduler.Run();
         scheduler.ScheduleState(new IdleState(this));
     }
