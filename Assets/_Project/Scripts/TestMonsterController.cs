@@ -62,7 +62,10 @@ public class TestMonsterController : BaseEnemyController
                         {
                             yVel = Mathf.Sign(yVel) * 4f;
                         }
-                        parent.ForceMove((vel + Vector3.up * yVel) * Time.deltaTime);
+                        if (parent.type != MonsterType.Dragon)
+                        {
+                            parent.ForceMove((vel + Vector3.up * yVel) * Time.deltaTime);
+                        }
                         //parent.transform.transform.Translate((vel + Vector3.up * yVel) * Time.deltaTime);
                         if (timer > charmRiseTime)
                         {
@@ -97,7 +100,10 @@ public class TestMonsterController : BaseEnemyController
                         {
                             yVel = Mathf.Sign(yVel) * 4f;
                         }
-                        parent.ForceMove((vel + Vector3.up * yVel) * Time.deltaTime);
+                        if (parent.type != MonsterType.Dragon)
+                        {
+                            parent.ForceMove((vel + Vector3.up * yVel) * Time.deltaTime);
+                        }
                         //parent.transform.transform.Translate((vel + Vector3.up * yVel) * Time.deltaTime);
                         if (timer > 7.5f && Physics.OverlapSphere(parent.transform.position, parent.controller.radius, parent.groundLayers).Length == 0)
                         {
@@ -341,18 +347,58 @@ public class TestMonsterController : BaseEnemyController
             }
         }
     }
+
+    void KnightDragonException()
+    {
+        if(type == MonsterType.Knight)
+        {
+
+        }
+    }
+
     public override void OnPairTo(BaseEnemyController other)
     {
         base.OnPairTo(other);
         pairedMonster = other;
         GameControllerScript.instance.UnlogCharmedEnemy(this);
-        scheduler.InterruptState(new PairState(this, other.gameObject.GetComponent<TestMonsterController>(), false));
+        bool isKnightDragonPair = type == MonsterType.Knight && other.type == MonsterType.Dragon;
+        bool isDragonKnightPair = type == MonsterType.Dragon && other.type == MonsterType.Knight;
+        if (!isKnightDragonPair && !isDragonKnightPair)
+        {
+            scheduler.InterruptState(new PairState(this, other.gameObject.GetComponent<TestMonsterController>(), false));
+        }
+        else
+        {
+            if (isKnightDragonPair)
+            {
+                scheduler.InterruptState(new PairState(this, other.gameObject.GetComponent<TestMonsterController>(), false));
+            }
+            else if(isDragonKnightPair){
+                scheduler.InterruptState(new PairState(this, other.gameObject.GetComponent<TestMonsterController>(), true));
+            }
+        }
     }
     public override void OnPairedTo(BaseEnemyController other)
     {
         base.OnPairedTo(other);
         pairedMonster = other;
         GameControllerScript.instance.UnlogCharmedEnemy(this);
-        scheduler.InterruptState(new PairState(this, other.gameObject.GetComponent<TestMonsterController>(), true));
+        bool isKnightDragonPair = type == MonsterType.Knight && other.type == MonsterType.Dragon;
+        bool isDragonKnightPair = type == MonsterType.Dragon && other.type == MonsterType.Knight;
+        if (!isKnightDragonPair && !isDragonKnightPair)
+        {
+            scheduler.InterruptState(new PairState(this, other.gameObject.GetComponent<TestMonsterController>(), true));
+        }
+        else
+        {
+            if (isKnightDragonPair)
+            {
+                scheduler.InterruptState(new PairState(this, other.gameObject.GetComponent<TestMonsterController>(), false));
+            }
+            else if (isDragonKnightPair)
+            {
+                scheduler.InterruptState(new PairState(this, other.gameObject.GetComponent<TestMonsterController>(), true));
+            }
+        }
     }
 }

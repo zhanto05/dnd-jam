@@ -8,7 +8,7 @@ public class BaseEnemyController : MonoBehaviour
     public GameObject graphic;
     public CharacterController controller;
 
-    public enum MonsterType { Test, Slime, Mimic, Golem, Knight};
+    public enum MonsterType { Test, Slime, Mimic, Golem, Knight, Dragon};
     [Header("Monster Type")]
     public MonsterType type;
     public MonsterAbiliityData ability;
