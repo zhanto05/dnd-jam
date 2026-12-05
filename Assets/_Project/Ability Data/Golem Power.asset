@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61157563ac9461f44839d6042baa1626, type: 3}
   m_Name: Golem Power
   m_EditorClassIdentifier: top-assembly::MonsterAbiliityData
-  abilityName: Dwayne "The Rock" Johnson
+  abilityName: Stone
   abilityIcon: {fileID: -1626651173, guid: e90b108baee6b8847ba486eccf37848e, type: 3}
   monsterType: 3

@@ -191,7 +191,7 @@ namespace StarterAssets
 
             // reset our timeouts on start
             _jumpTimeoutDelta = JumpTimeout;
-            _fallTimeoutDelta = FallTimeout;
+            _fallTimeoutDelta = FallTimeout; abilityCont = GetComponent<MonsterAbiliityController>();
         }
 
         private void Update()
@@ -442,7 +442,26 @@ namespace StarterAssets
             RaycastHit hit = AimTest();
             if(hit.collider != null)
             {
-                if (hit.collider.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemy))
+                if(hit.collider.gameObject.TryGetComponent<ItemLockScript>(out ItemLockScript lockScript))
+                {
+                    if (hit.distance < startDialogueRange)
+                    {
+                        if (lockScript.unlocked)
+                        {
+                            crosshair.SetCrosshairState(CrosshairController.CrosshairState.Normal);
+                        }
+                        else
+                        {
+                            crosshair.SetCrosshairStateItem(lockScript.abiliityData);
+
+                        }
+                    }
+                    else
+                    {
+                        crosshair.SetCrosshairState(CrosshairController.CrosshairState.Normal);
+                    }
+                }
+                else if (hit.collider.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemy))
                 {
 
                     if (enemy.isPaired && !enemy.isSolved && hit.distance < startDialogueRange)
@@ -526,7 +545,7 @@ namespace StarterAssets
         {
             return planeGraphic.position + planeGraphic.right * attackOriginOffset.x + planeGraphic.up * attackOriginOffset.y + planeGraphic.forward * attackOriginOffset.z;
         }
-
+        MonsterAbiliityController abilityCont;
         private bool TryStartDialogue()
         {
             RaycastHit hit = AimTest();
@@ -536,7 +555,16 @@ namespace StarterAssets
             }
             if (hit.distance < startDialogueRange)
             {
-                if(hit.collider.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemy))
+                if (hit.collider.gameObject.TryGetComponent<ItemLockScript>(out ItemLockScript lockScript))
+                {
+                    print("LOCKSCRIPT! dist: " + (hit.distance < startDialogueRange) + " | " + abilityCont.abilityList.Contains(lockScript.abiliityData));
+                    if (abilityCont.abilityList.Contains(lockScript.abiliityData))
+                    {
+                        abilityCont.abilityList.Remove(lockScript.abiliityData);
+                        lockScript.OnUnlock();
+                    }
+                }
+                if (hit.collider.gameObject.TryGetComponent<BaseEnemyController>(out BaseEnemyController enemy))
                 {
                     if (enemy.isPaired && !enemy.isSolved)
                     {

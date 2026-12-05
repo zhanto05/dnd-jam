@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class CrosshairController : MonoBehaviour
 {
-    public enum CrosshairState { Normal, Charm, Pair, Talk}
+    public enum CrosshairState { Normal, Charm, Pair, Talk, Item, NoItem}
     public CrosshairState state;
 
     [SerializeField]
@@ -16,7 +16,8 @@ public class CrosshairController : MonoBehaviour
     Sprite crosshairPairSprite;
     [SerializeField]
     Sprite crosshairTalkSprite;
-
+    [SerializeField]
+    Sprite crosshairNoItemSprite;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -47,6 +48,24 @@ public class CrosshairController : MonoBehaviour
             case CrosshairState.Talk:
                 crosshairImage.sprite = crosshairTalkSprite;
                 break;
+            case CrosshairState.NoItem:
+                crosshairImage.sprite = crosshairNoItemSprite;
+                break;
+        }
+    }
+    public bool SetCrosshairStateItem(MonsterAbiliityData itemData)
+    {
+        if (GameControllerScript.instance.player.GetComponent<MonsterAbiliityController>().abilityList.Contains(itemData))
+        {
+            state = CrosshairState.Item;
+            crosshairImage.sprite = itemData.abilityIcon;
+            return true;
+        }
+        else
+        {
+            state = CrosshairState.NoItem;
+            crosshairImage.sprite = crosshairNoItemSprite;
+            return false;
         }
     }
 }

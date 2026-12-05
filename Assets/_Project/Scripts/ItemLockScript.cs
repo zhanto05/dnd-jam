@@ -1,7 +1,18 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ItemLockScript : MonoBehaviour
 {
+    [SerializeField]
+    public MonsterAbiliityData abiliityData;
+
+    public bool unlocked;
+    [SerializeField]
+    GameObject disableOnUnlock;
+    [SerializeField]
+    UnityEvent invokeOnUnlock;
+    public bool active;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -12,5 +23,16 @@ public class ItemLockScript : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void OnUnlock()
+    {
+        if (unlocked)
+        {
+            return;
+        }
+        unlocked = true;
+        invokeOnUnlock.Invoke();
+        disableOnUnlock.SetActive(false);
     }
 }
