@@ -205,6 +205,11 @@ namespace StarterAssets
                 Move();
                 AttackQuery();
                 AttackUpdate();
+
+                if(abilityUseTimeout >= 0f)
+                {
+                    abilityUseTimeout -= Time.deltaTime;
+                }
             }
         }
 
@@ -427,9 +432,9 @@ namespace StarterAssets
                     attackTimer = 0f;
                     attackDone = false;
                     isAttacking = true;
-                    _input.jump = false;
                     _animator.SetTrigger("attack");
                 }
+                _input.attack = false;
             }
         }
 
@@ -437,12 +442,13 @@ namespace StarterAssets
         float startDialogueRange;
         [SerializeField]
         CrosshairController crosshair;
-        private void AttackUpdate()
+
+        void CrosshairLogic()
         {
             RaycastHit hit = AimTest();
-            if(hit.collider != null)
+            if (hit.collider != null)
             {
-                if(hit.collider.gameObject.TryGetComponent<ItemLockScript>(out ItemLockScript lockScript))
+                if (hit.collider.gameObject.TryGetComponent<ItemLockScript>(out ItemLockScript lockScript))
                 {
                     if (hit.distance < startDialogueRange)
                     {
@@ -482,6 +488,11 @@ namespace StarterAssets
             {
                 crosshair.SetCrosshairState(CrosshairController.CrosshairState.Normal);
             }
+        }
+
+        private void AttackUpdate()
+        {
+            CrosshairLogic();
             if (!isAttacking)
             {
                 cinemachineFOV = Mathf.Lerp(cinemachineFOV, cinemachineInitFOV, Time.deltaTime * 6f);
@@ -545,6 +556,8 @@ namespace StarterAssets
         {
             return planeGraphic.position + planeGraphic.right * attackOriginOffset.x + planeGraphic.up * attackOriginOffset.y + planeGraphic.forward * attackOriginOffset.z;
         }
+
+        float abilityUseTimeout;
         MonsterAbiliityController abilityCont;
         private bool TryStartDialogue()
         {
@@ -558,10 +571,12 @@ namespace StarterAssets
                 if (hit.collider.gameObject.TryGetComponent<ItemLockScript>(out ItemLockScript lockScript))
                 {
                     print("LOCKSCRIPT! dist: " + (hit.distance < startDialogueRange) + " | " + abilityCont.abilityList.Contains(lockScript.abiliityData));
-                    if (abilityCont.abilityList.Contains(lockScript.abiliityData))
+                    bool cheatCode = _input.sprint && Application.isEditor;
+                    if (cheatCode || (abilityCont.abilityList.Contains(lockScript.abiliityData)) && abilityUseTimeout < 0f)
                     {
                         abilityCont.abilityList.Remove(lockScript.abiliityData);
                         lockScript.OnUnlock();
+                        abilityUseTimeout = 0.5f;
                         return true;
                     }
                 }

@@ -454,6 +454,7 @@ MonoBehaviour:
   charmedEnemies: []
   dialogueUIController: {fileID: 6341692753431714915}
   gameUIController: {fileID: 2405180664713162103}
+  endingScene: Ending
 --- !u!114 &7435757394750573913
 MonoBehaviour:
   m_ObjectHideFlags: 0

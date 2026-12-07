@@ -145,6 +145,9 @@ public class TestMonsterController : BaseEnemyController
         Vector3 vel;
         bool finish;
         bool charmFx;
+
+        float timeoutTime = 10f;
+
         public PairState(TestMonsterController cont, TestMonsterController other_, bool isAnchor_) : base(cont) { parent = cont; other = other_; isAnchor = isAnchor_; }
         public override void Initialize()
         {
@@ -157,9 +160,11 @@ public class TestMonsterController : BaseEnemyController
             vel = Vector3.zero;
             charmFx = false;
             parent.SetCharmIndicator(true);
+            timeoutTime = 10f;
         }
         public override void Execute()
         {
+            timeoutTime -= Time.deltaTime;
             timer += Time.deltaTime;
             if (!charmFx)
             {
@@ -253,10 +258,23 @@ public class TestMonsterController : BaseEnemyController
 
         public override void Finish()
         {
-            base.Finish(); parent.isPaired = true;
-            other.isPaired = true; parent.SetCharmIndicator(false);
-            parent.SetPairIndicator(true);
-            parent.SetCharmEyes(true);
+            base.Finish();
+            if (timeoutTime < 0f)
+            {
+                parent.pairedMonster = null;
+                GameControllerScript.instance.UnlogCharmedEnemy(parent); parent.SetCharmIndicator(false);
+            }
+            else
+            {
+                if (parent.type != MonsterType.Knight && parent.type != MonsterType.Dragon)
+                {
+                    parent.isPaired = true;
+                    other.isPaired = true;
+                }
+                parent.SetCharmIndicator(false);
+                parent.SetPairIndicator(true);
+                parent.SetCharmEyes(true);
+            }
         }
 
         void AnchorBehavior()
@@ -268,7 +286,7 @@ public class TestMonsterController : BaseEnemyController
 
         public override bool isFinished()
         {
-            return other == null || (other.transform.position - parent.transform.position).magnitude < 2.5f;
+            return other == null || (other.transform.position - parent.transform.position).magnitude < 2.5f || timeoutTime < 0f;
         }
     }
 
@@ -334,7 +352,7 @@ public class TestMonsterController : BaseEnemyController
     bool uncharm;
     public override void OnCharm()
     {
-        if (GameControllerScript.instance.DetectPair(this))
+        if (GameControllerScript.instance.DetectPair(this) || !enabled)
         {
 
         }

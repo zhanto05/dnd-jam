@@ -33,6 +33,9 @@ public class ItemLockScript : MonoBehaviour
         }
         unlocked = true;
         invokeOnUnlock.Invoke();
-        disableOnUnlock.SetActive(false);
+        if (disableOnUnlock != false)
+        {
+            disableOnUnlock.SetActive(false);
+        }
     }
 }

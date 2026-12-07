@@ -23,6 +23,15 @@ MonoBehaviour:
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Menu.unity
+    m_guid: d8e3bed22ac1efe4a8a1cf65802bf1a7
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Main.unity
+    m_guid: 7c126eb6efb81854786143b487a74339
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Ending.unity
+    m_guid: 2a3558efa64e2ab4ab4fd4fd21b49f40
+  - m_enabled: 1
     m_path: Assets/_Project/Scenes/Testing Workspace.unity
     m_guid: e690a91612c5f394aacd75589e31ce5d
   m_HasScriptingDefines: 0
